@@ -1,0 +1,93 @@
+{
+  "topic": "CPR(4): Datové struktury a serializace",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaký je rozdíl mezi hodnotovým a referenčním datovým typem?",
+      "answers": [
+        "Žádný rozdíl – oba se chovají stejně",
+        "Hodnotový typ (int, float, bool, struct) ukládá přímo hodnotu – při přiřazení se hodnota kopíruje; referenční typ (class, array, string) ukládá odkaz na data v paměti – při přiřazení se kopíruje jen odkaz, ne data",
+        "Referenční typ je pomalejší varianta hodnotového"
+      ],
+      "correct": 1,
+      "explanation": "Hodnotové typy se alokují na zásobníku (stack) a při přiřazení se kopíruje celá hodnota (změna kopie je nezávislá). Referenční typy se alokují na haldě (heap) a proměnná obsahuje jen adresu – po přiřazení obě proměnné ukazují na stejná data."
+    },
+    {
+      "id": 2,
+      "question": "Co znamená předávání proměnné odkazem vs. hodnotou?",
+      "answers": [
+        "Předání hodnotou vytvoří kopii – změny v metodě neovlivní původní proměnnou; předání odkazem předá adresu – změny v metodě ovlivní původní proměnnou",
+        "Oba způsoby vždy vytvářejí kopii",
+        "Předání odkazem je syntaxí chyba"
+      ],
+      "correct": 0,
+      "explanation": "Při předání hodnotou metoda pracuje s kopií proměnné – změny uvnitř metody se navenek neprojeví. Při předání odkazem (např. ref v C#, & v C++) metoda pracuje přímo s původní proměnnou – změny se projeví i po návratu z metody."
+    },
+    {
+      "id": 3,
+      "question": "Co jsou to generické kolekce?",
+      "answers": [
+        "Kolekce bez specifikovaného typu",
+        "Typově bezpečné kolekce, kde se datový typ specifikuje při vytvoření – např. List<string>, Dictionary<int, string>; kompilátor kontroluje typy a není potřeba přetypovávání",
+        "Kolekce používané výhradně pro GUI"
+      ],
+      "correct": 1,
+      "explanation": "Generické kolekce (List<T>, Dictionary<K,V>, HashSet<T>) umožňují specifikovat typ prvků při deklaraci. Výhody: typová bezpečnost za kompilace (nelze omylem vložit špatný typ), není potřeba boxing/unboxing (výkonnější), a kód je čistší bez přetypovávání."
+    },
+    {
+      "id": 4,
+      "question": "Co je to serializace dat?",
+      "answers": [
+        "Proces mazání dat z paměti",
+        "Proces převodu objektů (datových struktur v paměti) do formátu vhodného pro uložení nebo přenos (JSON, XML, binární formát) – deserializace je opačný proces",
+        "Komprimace obrázků"
+      ],
+      "correct": 1,
+      "explanation": "Serializace převádí komplexní objektové struktury do sekvenční podoby (serializovaný stream), kterou lze uložit na disk, poslat po síti nebo do databáze. Deserializace tento proces obrací – z uložené podoby rekonstruuje původní objekt."
+    },
+    {
+      "id": 5,
+      "question": "Jaké formáty se běžně používají pro serializaci?",
+      "answers": [
+        "Pouze CSV",
+        "JSON, XML, YAML a binární formáty (např. Protocol Buffers, MessagePack)",
+        "Pouze plain text"
+      ],
+      "correct": 1,
+      "explanation": "Nejčastější formáty serializace: JSON (čitelný, široce podporovaný, používaný v REST API), XML (alternativa s podporou schémat), YAML (konfigurace), binární formáty (Protocol Buffers, MessagePack, BSON) – kompaktnější a rychlejší. Volba závisí na požadavcích na čitelnost, velikost a rychlost."
+    },
+    {
+      "id": 6,
+      "question": "Jaké základní datové typy nabízí většina programovacích jazyků?",
+      "answers": [
+        "Jen celá čísla a text",
+        "Celočíselné typy (int, long), desetinné typy (float, double, decimal), znakové/řetězcové (char, string), logický typ (bool), datum a čas, a speciální typy (null, void)",
+        "Pouze string a boolean"
+      ],
+      "correct": 1,
+      "explanation": "Standardní primitivní typy zahrnují: celá čísla v různých rozsazích (byte, short, int, long), desetinná čísla (float, double), přesný decimal (pro finance), znak (char), pravdivostní hodnotu (bool), a referenční string. K nim přistupují složené typy jako pole, struktury a třídy."
+    },
+    {
+      "id": 7,
+      "question": "Jak jsou datové typy reprezentovány v paměti počítače?",
+      "answers": [
+        "Všechny typy zabírají stejné místo v paměti",
+        "Každý typ má pevnou velikost – např. int 4 bajty (32 bitů), double 8 bajtů (64 bitů, dle IEEE 754), char 1–4 bajty (podle kódování); hodnota je uložena jako sekvence bitů v binární podobě",
+        "Datové typy nejsou v paměti, jsou jen abstraktní"
+      ],
+      "correct": 1,
+      "explanation": "Každý datový typ má definovanou velikost v paměti: byte 1 B, int/float 4 B, double/long 8 B, bool 1 B. Čísla se ukládají binárně, desetinná dle standardu IEEE 754 (znaménko, exponent, mantisa). Překročení rozsahu způsobí přetečení (overflow) nebo chybu."
+    },
+    {
+      "id": 8,
+      "question": "Co jsou to generické datové struktury?",
+      "answers": [
+        "Struktury, které nelze použít s typy",
+        "Datové struktury, jejichž typ je parametrizován – např. List<T> může být List<int>, List<string> apod.; stejná implementace funguje s různými typy díky generikům",
+        "Zastaralé struktury z jazyka C"
+      ],
+      "correct": 1,
+      "explanation": "Generika umožňují napsat jednu implementaci datové struktury, která funguje s libovolným typem: List<T>, Stack<T>, Queue<T>, Dictionary<K,V>. Kompilátor při použití vytvoří specializovanou verzi pro konkrétní typ. Zvyšuje znovupoužitelnost a typovou bezpečnost."
+    }
+  ]
+}

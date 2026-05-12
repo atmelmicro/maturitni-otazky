@@ -1,0 +1,73 @@
+{
+  "topic": "Počítačové sítě, topologie",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Kolik vrstev má referenční model ISO/OSI?",
+      "answers": ["4", "7", "5"],
+      "correct": 1,
+      "explanation": "Model ISO/OSI má 7 vrstev: fyzická, linková, síťová, transportní, relační, prezentační a aplikační. Každá vrstva poskytuje služby vrstvě nad ní a využívá služeb vrstvy pod ní."
+    },
+    {
+      "id": 2,
+      "question": "Která vrstva ISO/OSI modelu zajišťuje směrování (routing) paketů?",
+      "answers": ["Fyzická vrstva", "Linková vrstva", "Síťová vrstva"],
+      "correct": 2,
+      "explanation": "Síťová vrstva (3. vrstva) zajišťuje směrování paketů mezi různými sítěmi. Používá IP adresy a směrovací protokoly (RIP, OSPF, BGP) k určení nejlepší cesty pro data."
+    },
+    {
+      "id": 3,
+      "question": "Jaká je ekvivalentní vrstva k síťové vrstvě ISO/OSI v architektuře TCP/IP?",
+      "answers": ["Aplikační vrstva", "Transportní vrstva", "Internetová vrstva (Internet Layer)"],
+      "correct": 2,
+      "explanation": "V architektuře TCP/IP odpovídá síťové vrstvě ISO/OSI internetová vrstva (Internet Layer). Ta zajišťuje adresování a směrování pomocí IP protokolu. TCP/IP má jen 4 vrstvy: vrstvu síťového rozhraní, internetovou, transportní a aplikační."
+    },
+    {
+      "id": 4,
+      "question": "Jaká adresa se používá na linkové vrstvě?",
+      "answers": ["IP adresa", "MAC adresa", "URL adresa"],
+      "correct": 1,
+      "explanation": "Na linkové vrstvě (2. vrstva) se používá MAC adresa (Media Access Control) – 48bitová hardwarová adresa síťové karty. IP adresa se používá na síťové vrstvě a URL na aplikační vrstvě."
+    },
+    {
+      "id": 5,
+      "question": "Co je to fyzická topologie sítě?",
+      "answers": [
+        "Způsob, jakým jsou data směrována v síti",
+        "Fyzické uspořádání kabelů a zařízení v síti (např. sběrnicová, hvězdicová, kruhová)",
+        "Hierarchie IP adres v síti"
+      ],
+      "correct": 1,
+      "explanation": "Fyzická topologie popisuje skutečné rozmístění kabelů, zařízení a jejich propojení. Mezi základní typy patří sběrnicová (bus), hvězdicová (star), kruhová (ring), stromová (tree) a mesh. Logická topologie naproti tomu popisuje, jak data v síti proudí."
+    },
+    {
+      "id": 6,
+      "question": "Který protokol pracuje na transportní vrstvě?",
+      "answers": ["HTTP a FTP", "TCP a UDP", "IP a ICMP"],
+      "correct": 1,
+      "explanation": "TCP (Transmission Control Protocol) a UDP (User Datagram Protocol) pracují na transportní vrstvě (4. vrstva). TCP zajišťuje spolehlivý přenos s potvrzováním, UDP je nespolehlivý, ale rychlejší. HTTP a FTP jsou protokoly aplikační vrstvy, IP a ICMP pracují na síťové/internetové vrstvě."
+    },
+    {
+      "id": 7,
+      "question": "Jak se liší síťová topologie od fyzické topologie?",
+      "answers": [
+        "Jsou to synonyma, není mezi nimi rozdíl",
+        "Síťová (logická) topologie popisuje způsob, jakým data proudí sítí, zatímco fyzická topologie popisuje reálné propojení kabelů a zařízení",
+        "Fyzická topologie existuje jen u bezdrátových sítí"
+      ],
+      "correct": 1,
+      "explanation": "Síťová (logická) topologie určuje cestu, kterou data v síti putují (např. token ring, Ethernet broadcast). Fyzická topologie popisuje skutečné kabelové propojení. Například fyzicky hvězdicová síť může logicky fungovat jako sběrnicová."
+    },
+    {
+      "id": 8,
+      "question": "Co zajišťuje prezentační vrstva modelu ISO/OSI?",
+      "answers": [
+        "Fyzický přenos bitů po kabelu",
+        "Překlad, šifrování a kompresi dat (např. převod do ASCII, SSL/TLS šifrování, MIME kódování)",
+        "Směrování paketů mezi sítěmi"
+      ],
+      "correct": 1,
+      "explanation": "Prezentační vrstva (6. vrstva) se stará o reprezentaci dat – překlad mezi různými formáty (např. EBCDIC na ASCII), šifrování/dešifrování dat (SSL/TLS), kompresi dat a konverzi datových struktur. Je to „překladač“ mezi aplikační a nižšími vrstvami."
+    }
+  ]
+}

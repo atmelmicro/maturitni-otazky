@@ -1,0 +1,93 @@
+{
+  "topic": "WWW(3): Webový server a PHP",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaký je rozdíl mezi metodami GET a POST při odesílání formuláře?",
+      "answers": [
+        "Obě metody fungují identicky",
+        "GET posílá data v URL (query string) – viditelná, omezená délkou, vhodná pro vyhledávání; POST posílá data v těle požadavku – nejsou vidět v URL, nemají omezení délky, vhodná pro citlivá data a změny na serveru",
+        "POST je pomalejší varianta GETu"
+      ],
+      "correct": 1,
+      "explanation": "GET připojuje data za URL (?key=value), má omezenou délku (~2048 znaků), slouží pro získávání dat (idempotentní). POST posílá data v těle HTTP požadavku, není omezen délkou, slouží pro vytváření/změnu dat na serveru. GET se ukládá do historie, POST nikoliv."
+    },
+    {
+      "id": 2,
+      "question": "Co je to session a k čemu slouží?",
+      "answers": [
+        "Způsob ukládání dat na straně klienta natrvalo",
+        "Mechanismus pro uchování stavu mezi HTTP požadavky – server si pamatuje data o přihlášeném uživateli napříč stránkami; identifikace probíhá pomocí session ID (typicky v cookie)",
+        "Typ SQL databáze"
+      ],
+      "correct": 1,
+      "explanation": "HTTP je bezstavový – sessions umožňují uchovávat data mezi požadavky. Po přihlášení server vytvoří session (uloží do ní např. user_id) a klientovi pošle session ID v cookie. Při každém dalším požadavku prohlížeč pošle cookie se session ID, server podle něj najde data relace."
+    },
+    {
+      "id": 3,
+      "question": "Jak se v PHP zpracovávají data z formuláře?",
+      "answers": [
+        "Data se automaticky ukládají do databáze",
+        "Podle metody formuláře – GET data jsou v superglobálním poli $_GET, POST data v $_POST; poté se validují (např. filter_input, htmlspecialchars proti XSS) a zpracují (uložení do DB, odeslání e-mailem apod.)",
+        "PHP formuláře nepodporuje"
+      ],
+      "correct": 1,
+      "explanation": "PHP zpřístupní odeslaná data v superglobálních polích: $_GET pro metodu GET, $_POST pro POST. Před zpracováním je nutná validace (kontrola prázdnosti, formátu, délky) a sanitizace (htmlspecialchars proti XSS, připravené dotazy proti SQL injection)."
+    },
+    {
+      "id": 4,
+      "question": "Co jsou to cookies?",
+      "answers": [
+        "Soubory na serveru ukládající uživatelská data",
+        "Malá textová data uložená v prohlížeči klienta, posílaná s každým požadavkem na server; používají se pro zapamatování uživatele, preferencí, session ID a tracking",
+        "Typ PHP proměnné"
+      ],
+      "correct": 1,
+      "explanation": "Cookies jsou data (max 4 KB), která server pošle prohlížeči (přes Set-Cookie hlavičku) a prohlížeč je ukládá lokálně. Při každém dalším požadavku na server je automaticky posílá zpět. Použití: session management, personalizace, sledování aktivity. Mají nastavitelnou expiraci."
+    },
+    {
+      "id": 5,
+      "question": "Jaký je nejčastější typ útoku na PHP aplikaci a jak se mu bránit?",
+      "answers": [
+        "Fyzický útok na server",
+        "SQL Injection – útočník vkládá SQL kód do vstupních polí; obranou jsou připravené dotazy (prepared statements / PDO), které oddělují SQL strukturu od dat",
+        "Krádež serverového hardwaru"
+      ],
+      "correct": 1,
+      "explanation": "SQL Injection je útok, kdy útočník do vstupu (např. ' OR '1'='1) vloží SQL kód, který změní zamýšlený dotaz. Obrana: PDO s prepared statements (parametrizované dotazy), validace vstupů, ORM frameworky. Mezi další útoky patří XSS, CSRF a session hijacking."
+    },
+    {
+      "id": 6,
+      "question": "Jak správně ukládat hesla v databázi?",
+      "answers": [
+        "V plaintextu pro snadné obnovení",
+        "Pomocí jednosměrné hashovací funkce s přidanou solí – např. password_hash() v PHP (bcrypt/argon2); nikdy neukládat hesla v čitelné podobě nebo pouze s MD5/SHA1 bez soli",
+        "Zašifrovat obousměrnou šifrou jako AES"
+      ],
+      "correct": 1,
+      "explanation": "Hesla se nikdy neukládají v plaintextu ani jako reverzibilní šifra. Používá se jednosměrný hash s náhodnou solí (password_hash() v PHP používá bcrypt). Sůl brání útokům pomocí rainbow tables. Při ověření se hash uloženého hesla porovná s hashem zadaného hesla (password_verify())."
+    },
+    {
+      "id": 7,
+      "question": "Co je to MVC architektura?",
+      "answers": [
+        "Způsob šifrování databáze",
+        "Model-View-Controller – architektonický vzor rozdělující aplikaci na tři vrstvy: Model (data a business logika), View (zobrazení/prezentace), Controller (zpracování požadavků a propojení Modelu s View)",
+        "Typ databázového serveru"
+      ],
+      "correct": 1,
+      "explanation": "MVC rozděluje aplikaci pro lepší organizaci a údržbu: Model spravuje data a byznys logiku (práce s DB), View zobrazuje data uživateli (HTML šablony), Controller přijímá HTTP požadavky, volá Model a vybírá View. V PHP tuto architekturu implementují frameworky jako Laravel, Symfony, Nette."
+    },
+    {
+      "id": 8,
+      "question": "Co dělá PHP framework?",
+      "answers": [
+        "Nahrazuje webový server",
+        "Poskytuje předpřipravenou strukturu a knihovny pro vývoj webových aplikací – implementuje MVC architekturu, routování URL, ORM pro databázi, šablonovací systém, autentizaci a mnoho dalšího; urychluje vývoj a zlepšuje bezpečnost",
+        "Překládá PHP do JavaScriptu"
+      ],
+      "correct": 1,
+      "explanation": "PHP framework (Laravel, Symfony, Nette) poskytuje: routování URL, ORM (Eloquent, Doctrine), šablonovací engine (Blade, Twig, Latte), autentizaci a autorizaci, validaci, CSRF ochranu, migrace databáze, DI kontejner. Framework vynucuje osvědčené postupy a snižuje množství boilerplate kódu."
+    }
+  ]
+}

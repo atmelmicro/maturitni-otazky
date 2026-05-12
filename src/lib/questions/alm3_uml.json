@@ -1,0 +1,93 @@
+{
+  "topic": "ALM(3): Unified Modeling Language (UML)",
+  "questions": [
+    {
+      "id": 1,
+      "question": "K čemu slouží UML (Unified Modeling Language)?",
+      "answers": [
+        "Je to programovací jazyk pro webové aplikace",
+        "Je to standardizovaný grafický jazyk pro vizualizaci, specifikaci, návrh a dokumentaci softwarových systémů pomocí diagramů",
+        "Je to databázový dotazovací jazyk"
+      ],
+      "correct": 1,
+      "explanation": "UML poskytuje sadu diagramů pro modelování různých aspektů softwaru – struktury (Class diagram, Component diagram), chování (Use Case, Activity diagram, Sequence diagram) a architektury. Standardizuje komunikaci mezi vývojáři, analytiky a zákazníky."
+    },
+    {
+      "id": 2,
+      "question": "Co zobrazuje Use Case Diagram?",
+      "answers": [
+        "Strukturu databázových tabulek",
+        "Funkční požadavky na systém z pohledu uživatele – aktéry (uživatele/externí systémy), případy užití (funkce systému) a vztahy mezi nimi",
+        "Časový průběh metody"
+      ],
+      "correct": 1,
+      "explanation": "Use Case Diagram zachycuje interakci mezi aktéry (rolemi – např. Uživatel, Administrátor, Externí systém) a případy užití (funkcemi systému – např. 'Přihlásit se', 'Vytvořit objednávku'). Vztahy zahrnují include, extend a generalizaci aktérů i případů užití."
+    },
+    {
+      "id": 3,
+      "question": "Co obsahuje Use Case Specifikace?",
+      "answers": [
+        "Pouze diagram případů užití",
+        "Detailní textový popis jednoho případu užití – název, aktéři, vstupní podmínky, hlavní scénář, alternativní scénáře, výstupní podmínky a výjimky",
+        "Definici databázových tabulek"
+      ],
+      "correct": 1,
+      "explanation": "Use Case Specifikace je detailní dokumentace konkrétního případu užití. Obsahuje: název, ID, aktéry, pre-kondice (co musí platit před spuštěním), hlavní tok událostí (ideální scénář), alternativní toky (např. chybové stavy) a post-kondice (stav po dokončení)."
+    },
+    {
+      "id": 4,
+      "question": "Co je Doménový model?",
+      "answers": [
+        "Model síťové infrastruktury",
+        "Konceptuální model zachycující klíčové entity z reálného světa, jejich atributy a vztahy – slouží k pochopení domény před implementací",
+        "Databázové schéma"
+      ],
+      "correct": 1,
+      "explanation": "Doménový model je konceptuální diagram, který identifikuje důležité entity v problémové doméně (např. Zákazník, Objednávka, Produkt) a jejich vztahy (asociace, agregace, kompozice). Slouží jako most mezi analýzou a návrhem – není závislý na technologii."
+    },
+    {
+      "id": 5,
+      "question": "Jaké typy vztahů se používají v Doménovém modelu?",
+      "answers": [
+        "Pouze dědičnost",
+        "Asociace (prostý vztah), Agregace (část-celek, slabší vazba), Kompozice (část-celek, silná vazba – část nemůže existovat bez celku) a Generalizace (dědičnost)",
+        "Pouze asociace"
+      ],
+      "correct": 1,
+      "explanation": "Doménový model využívá čtyři hlavní typy vztahů: 1) Asociace – obecný vztah (Zákazník má Objednávky), 2) Agregace – slabší celek-část (Katedra má Učitele), 3) Kompozice – silnější celek-část (Objednávka má Položky), 4) Generalizace – dědičnost (Zvíře je nadtyp pro Psa)."
+    },
+    {
+      "id": 6,
+      "question": "Co zobrazuje Class diagram (Diagram tříd)?",
+      "answers": [
+        "Pořadí spouštění metod",
+        "Statickou strukturu systému – třídy, jejich atributy, metody, a vztahy mezi třídami (asociace, dědičnost, závislosti)",
+        "Tok dat v síti"
+      ],
+      "correct": 1,
+      "explanation": "Class diagram je nejdůležitější diagram UML pro návrh. Zobrazuje třídy (název, atributy, metody), viditelnost (+ public, - private, # protected), a vztahy mezi nimi: asociace, agregace, kompozice, dědičnost (šipka s prázdným trojúhelníkem), a závislosti."
+    },
+    {
+      "id": 7,
+      "question": "Jaký je rozdíl mezi Doménovým modelem a Class Diagramem?",
+      "answers": [
+        "Není žádný rozdíl",
+        "Doménový model je konceptuální – modeluje reálný svět bez technických detailů; Class diagram je implementační – obsahuje datové typy, metody a detaily potřebné k implementaci",
+        "Class diagram neobsahuje vztahy"
+      ],
+      "correct": 1,
+      "explanation": "Doménový model je analytický nástroj – zaměřuje se na pochopení domény, používá přirozený jazyk a nezabývá se technickými detaily. Class diagram je návrhový/implementační nástroj – obsahuje přesné datové typy, signatury metod, viditelnost a implementační detail."
+    },
+    {
+      "id": 8,
+      "question": "Jaké jsou další běžně používané UML diagramy?",
+      "answers": [
+        "Pouze Use Case a Class diagram",
+        "Sequence diagram (časová posloupnost zpráv), Activity diagram (tok činností), State diagram (stavy a přechody), Component diagram (softwarové komponenty) a Deployment diagram (fyzické rozmístění)",
+        "UML má jen 2 typy diagramů"
+      ],
+      "correct": 1,
+      "explanation": "UML 2.x definuje 14 typů diagramů rozdělených do dvou skupin: strukturální diagramy (Class, Object, Component, Deployment, Package) a diagramy chování (Use Case, Activity, State Machine, Sequence, Communication, Timing, Interaction Overview)."
+    }
+  ]
+}

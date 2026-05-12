@@ -1,0 +1,85 @@
+{
+  "topic": "Síťové prvky",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Na které vrstvě ISO/OSI modelu pracuje Switch?",
+      "answers": ["Síťová vrstva (L3)", "Linková vrstva (L2)", "Transportní vrstva (L4)"],
+      "correct": 1,
+      "explanation": "Klasický Switch pracuje na linkové vrstvě (L2) a rozhoduje se na základě MAC adres. Existují i L3 switche, které kombinují funkce switche a routeru a pracují i na síťové vrstvě. Hub pracuje na fyzické vrstvě (L1)."
+    },
+    {
+      "id": 2,
+      "question": "Na které vrstvě ISO/OSI modelu pracuje Router?",
+      "answers": ["Fyzická vrstva (L1)", "Síťová vrstva (L3)", "Aplikační vrstva (L7)"],
+      "correct": 1,
+      "explanation": "Router pracuje na síťové vrstvě (L3) a směruje provoz na základě IP adres. Využívá směrovací tabulky a protokoly (OSPF, RIP, BGP) k určení nejlepší cesty pro data mezi různými sítěmi."
+    },
+    {
+      "id": 3,
+      "question": "Jaký je hlavní rozdíl mezi Switchem a Routerem?",
+      "answers": [
+        "Switch je vždy dražší než Router",
+        "Switch přeposílá data na základě MAC adres v rámci jedné sítě (L2), Router směruje data mezi různými sítěmi na základě IP adres (L3)",
+        "Router funguje jen v bezdrátových sítích"
+      ],
+      "correct": 1,
+      "explanation": "Switch operuje na L2 – udržuje MAC adresovou tabulku a přeposílá rámce v rámci stejné broadcast domény. Router operuje na L3 – spojuje různé IP sítě, rozhoduje na základě IP adres a směrovací tabulky. Společně tvoří páteř moderních sítí."
+    },
+    {
+      "id": 4,
+      "question": "Co je to kolizní doména a jak ji ovlivňuje Switch?",
+      "answers": [
+        "Kolizní doména je celá internetová síť, Switch ji zvětšuje",
+        "Kolizní doména je síťový segment, kde může dojít ke kolizi paketů; Switch rozděluje kolizní domény – každý port switche tvoří samostatnou kolizní doménu",
+        "Switch kolizní domény vůbec neovlivňuje"
+      ],
+      "correct": 1,
+      "explanation": "Switch rozděluje kolizní domény – každý port switche (v duplexním režimu) je samostatnou kolizní doménou, takže nedochází ke kolizím. Hub naproti tomu všechny porty sdružuje do jedné kolizní domény. Switch však neodděluje broadcast doménu."
+    },
+    {
+      "id": 5,
+      "question": "Co je to broadcast doména a jak ji lze rozdělit?",
+      "answers": [
+        "Broadcast doména je oblast, kam se šíří broadcast rámce; Router ji rozděluje, Switch v základním nastavení nikoliv",
+        "Broadcast doména je synonymum pro kolizní doménu",
+        "Broadcast doménu lze rozdělit jen fyzickým odpojením kabelů"
+      ],
+      "correct": 0,
+      "explanation": "Broadcast doména je množina zařízení, která si navzájem vidí broadcast provoz. Switch broadcast domény nespojuje ani nerozděluje (ve výchozím nastavení). Rozdělit je lze Routerem (L3) nebo pomocí VLAN na switchi."
+    },
+    {
+      "id": 6,
+      "question": "K čemu slouží Gateway v počítačové síti?",
+      "answers": [
+        "Pouze k poskytování Wi-Fi signálu",
+        "Propojuje lokální síť (LAN) s vnější sítí (např. Internet) a zajišťuje překlad protokolů a adres",
+        "Nahrazuje všechny ostatní síťové prvky"
+      ],
+      "correct": 1,
+      "explanation": "Gateway (brána) je výchozí bod pro připojení z LAN do vnějších sítí. Typicky je to router, který zajišťuje NAT (překlad privátních IP na veřejnou), směrování a často i firewall. Gateway umožňuje zařízením v LAN komunikovat se zařízeními mimo lokální síť."
+    },
+    {
+      "id": 7,
+      "question": "Jaká je funkce NAT (Network Address Translation)?",
+      "answers": [
+        "Šifrování dat přenášených v síti",
+        "Překlad privátních IP adres na veřejnou IP adresu, což umožňuje více zařízením v LAN sdílet jednu veřejnou IP adresu",
+        "Blokování nevyžádaného provozu"
+      ],
+      "correct": 1,
+      "explanation": "NAT překládá privátní IP adresy (např. 192.168.1.x) na jednu veřejnou IP adresu při odchozí komunikaci do Internetu. To šetří veřejné IPv4 adresy a poskytuje základní úroveň bezpečnosti – zařízení uvnitř sítě nejsou přímo viditelná zvenčí."
+    },
+    {
+      "id": 8,
+      "question": "Jakou funkci plní firewall v počítačové síti?",
+      "answers": [
+        "Zrychluje internetové připojení",
+        "Kontroluje a filtruje síťový provoz na základě předem definovaných pravidel, chrání síť před neautorizovaným přístupem",
+        "Překládá IP adresy"
+      ],
+      "correct": 1,
+      "explanation": "Firewall monitoruje příchozí a odchozí síťový provoz a na základě bezpečnostních pravidel ho povoluje nebo blokuje. Může být hardwarový (samostatné zařízení) nebo softwarový (součást OS). Chrání síť před útoky, malwarem a neautorizovaným přístupem. "
+    }
+  ]
+}

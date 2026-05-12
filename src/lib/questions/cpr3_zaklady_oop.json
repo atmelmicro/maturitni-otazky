@@ -1,0 +1,93 @@
+{
+  "topic": "CPR(3): Základy OOP",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co je to třída v objektově orientovaném programování?",
+      "answers": [
+        "Konkrétní instance objektu",
+        "Šablona nebo předpis, podle kterého se vytvářejí objekty – definuje atributy (data) a metody (chování), které budou objekty mít",
+        "Soubor na disku"
+      ],
+      "correct": 1,
+      "explanation": "Třída je abstraktní šablona (plán) definující strukturu a chování objektů. Obsahuje definice atributů (položek) a metod. Objekt je konkrétní instance třídy vytvořená v paměti. Např. třída Auto definuje atribut barva, objekt je konkrétní červené auto."
+    },
+    {
+      "id": 2,
+      "question": "Jaký je rozdíl mezi statickým a instančním atributem?",
+      "answers": [
+        "Statické atributy neexistují",
+        "Instanční atribut patří konkrétní instanci (objektu) – každý objekt má vlastní kopii; statický atribut patří třídě jako celku – sdílí ho všechny instance",
+        "Statický atribut je vždy private, instanční je public"
+      ],
+      "correct": 1,
+      "explanation": "Instanční atribut (bez klíčového slova static) má každý objekt vlastní – např. každé auto má vlastní barvu. Statický atribut (označený static) existuje na úrovni třídy jen jednou – např. počítadlo vytvořených instancí. Statické atributy se používají pro data sdílená všemi instancemi."
+    },
+    {
+      "id": 3,
+      "question": "Co je to zapouzdření (encapsulation)?",
+      "answers": [
+        "Schopnost objektu měnit svůj typ za běhu",
+        "Skrytí vnitřní implementace objektu před vnějším světem – k atributům se přistupuje přes gettery/settery, což umožňuje kontrolovat, jak se data mění",
+        "Kopírování kódu mezi třídami"
+      ],
+      "correct": 1,
+      "explanation": "Zapouzdření je jeden ze 4 pilířů OOP. Skrývá vnitřní stav objektu (atributy jsou private/protected) a poskytuje kontrolovaný přístup přes veřejné metody (gettery/settery). Výhody: ochrana dat před nekonzistentním stavem, možnost změny implementace bez ovlivnění uživatelů třídy."
+    },
+    {
+      "id": 4,
+      "question": "Co umožňuje dědičnost (inheritance)?",
+      "answers": [
+        "Vytváření kopií existujících objektů",
+        "Odvozená (potomek) třída přebírá atributy a metody z bázové (rodičovské) třídy – umožňuje znovupoužití kódu a hierarchickou klasifikaci",
+        "Mazání nepotřebných tříd"
+      ],
+      "correct": 1,
+      "explanation": "Dědičnost umožňuje vytvořit hierarchii tříd, kde potomek (subclass) dědí všechny atributy a metody rodiče (superclass). Potomek může přidat nové atributy/metody nebo přepsat (override) zděděné. Např. třída Pes dědí od třídy Zvíře – pes umí vše co zvíře a navíc štěká."
+    },
+    {
+      "id": 5,
+      "question": "Co je to polymorfismus?",
+      "answers": [
+        "Schopnost třídy mít více konstruktorů",
+        "Schopnost objektů reagovat na stejné rozhraní různým způsobem – metoda se stejnou signaturou může mít různé implementace v různých třídách (překrytí metod, přetížení metod)",
+        "Možnost třídy měnit název"
+      ],
+      "correct": 1,
+      "explanation": "Polymorfismus (mnohotvarost) umožňuje: 1) přetížení metod (overloading – stejný název, různé parametry), 2) překrytí metod (overriding – potomek změní implementaci zděděné metody). Díky polymorfismu lze s objekty různých tříd pracovat jednotně přes jejich společného předka."
+    },
+    {
+      "id": 6,
+      "question": "Co je to abstrakce v OOP?",
+      "answers": [
+        "Proces mazání přebytečného kódu",
+        "Zjednodušení reality – odhlížíme od nepodstatných detailů a soustředíme se jen na důležité vlastnosti objektu; v OOP se realizuje pomocí abstraktních tříd a rozhraní",
+        "Automatická konverze datových typů"
+      ],
+      "correct": 1,
+      "explanation": "Abstrakce je princip zjednodušení – identifikujeme jen relevantní vlastnosti a chování objektu pro daný kontext. V kódu se realizuje abstraktními třídami (nelze je instanciovat) a rozhraními (interface), které definují, CO objekt dělá, ale ne JAK."
+    },
+    {
+      "id": 7,
+      "question": "Co je to interface (rozhraní) v OOP?",
+      "answers": [
+        "Grafické uživatelské rozhraní programu",
+        "Kontrakt, který definuje sadu metod, jež musí implementující třída poskytnout – určuje CO třída musí umět, ale ne JAK to udělá",
+        "Databázové úložiště"
+      ],
+      "correct": 1,
+      "explanation": "Interface definuje sadu signatur metod (bez implementace). Třída, která interface implementuje, musí poskytnout konkrétní implementaci všech jeho metod. Umožňuje polymorfismus – různé třídy implementují stejný interface různými způsoby. Jeden objekt může implementovat více rozhraní."
+    },
+    {
+      "id": 8,
+      "question": "Co jsou to položky, vlastnosti a metody objektu?",
+      "answers": [
+        "Položky jsou komentáře, vlastnosti jsou proměnné, metody jsou třídy",
+        "Položky/atributy (fields) uchovávají stav objektu; vlastnosti (properties) poskytují kontrolovaný přístup k atributům (get/set); metody definují chování objektu – operace, které objekt umí",
+        "Všechny tři pojmy znamenají totéž"
+      ],
+      "correct": 1,
+      "explanation": "Atributy (fields) jsou proměnné uvnitř objektu uchovávající data. Vlastnosti (properties) jsou programová konstrukce (např. v C#) kombinující getter a setter pro bezpečný přístup k atributům. Metody jsou funkce definující chování objektu – co objekt umí dělat."
+    }
+  ]
+}

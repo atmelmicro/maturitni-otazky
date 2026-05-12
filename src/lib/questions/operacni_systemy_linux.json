@@ -1,0 +1,89 @@
+{
+  "topic": "Operační systémy Linux",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Proč operační systém implementuje režim jádra (kernel mode) a uživatelský režim (user mode)?",
+      "answers": [
+        "Aby měl každý program plný přístup k hardwaru",
+        "Pro ochranu a stabilitu systému – aplikace v uživatelském režimu nemohou přímo přistupovat k hardwaru ani paměti jiných procesů; pouze kód v režimu jádra má plný přístup k HW",
+        "Aby aplikace běžely rychleji"
+      ],
+      "correct": 1,
+      "explanation": "Oddělení režimů (odpovídající RING 0 a RING 3 na procesoru x86) chrání systém: kód v RING 0 (jádro) má plný přístup k hardwaru, paměti a instrukcím CPU. Aplikace v RING 3 běží v omezeném režimu – nemohou ohrozit stabilitu celého systému a musí o HW přístup žádat jádro přes systémová volání."
+    },
+    {
+      "id": 2,
+      "question": "Jak se Linux liší od Windows?",
+      "answers": [
+        "Linux je proprietární, Windows je open-source",
+        "Linux je open-source (GPL licence), má modulární monolitické jádro, širokou škálu distribucí a je dominantní na serverech; Windows je proprietární, má jednotné GUI a dominuje na desktopech",
+        "Linux nemá grafické rozhraní"
+      ],
+      "correct": 1,
+      "explanation": "Linux je open-source operační systém pod licencí GPL, s komunitním vývojem. Existuje v mnoha distribucích (Ubuntu, Debian, RHEL). Dominuje na serverech, superpočítačích a embedded zařízeních. Windows je proprietární, komerční produkt od Microsoftu s jednotným ekosystémem, dominantní na desktopu."
+    },
+    {
+      "id": 3,
+      "question": "Která z následujících je Linuxová distribuce?",
+      "answers": ["Windows 11", "Ubuntu", "macOS"],
+      "correct": 1,
+      "explanation": "Ubuntu je jednou z nejpopulárnějších Linuxových distribucí, založená na Debianu. Mezi další známé distribuce patří Debian, Fedora/RHEL, Arch Linux, openSUSE a Linux Mint. Každá má své zaměření – od desktopového použití po servery a embedded systémy."
+    },
+    {
+      "id": 4,
+      "question": "Co je to Live distribuce (Live CD / Live USB)?",
+      "answers": [
+        "Distribuce, která se instaluje pouze na pevný disk",
+        "Bootovatelné médium obsahující plně funkční OS, který běží přímo z CD/USB bez instalace na pevný disk – umožňuje vyzkoušet OS bez ovlivnění stávajícího systému",
+        "Online operační systém běžící v cloudu"
+      ],
+      "correct": 1,
+      "explanation": "Live distribuce umožňuje spustit kompletní operační systém přímo z vyměnitelného média (DVD, USB) bez nutnosti instalace. RAM slouží jako dočasné úložiště. Využívá se k testování distribuce, záchraně dat z poškozeného systému nebo jako přenosný pracovní systém."
+    },
+    {
+      "id": 5,
+      "question": "Co znamená LTS verze u Linuxové distribuce?",
+      "answers": [
+        "Lightweight Testing System – odlehčená verze pro testování",
+        "Long Term Support – verze s dlouhodobou podporou (typicky 5 let), vhodná pro produkční nasazení, kde je prioritou stabilita nad nejnovějšími funkcemi",
+        "Latest Technology Stack – verze s nejnovějšími technologiemi"
+      ],
+      "correct": 1,
+      "explanation": "LTS (Long Term Support) verze distribuce (např. Ubuntu 24.04 LTS) dostávají bezpečnostní a kritické aktualizace po dobu 5–10 let. Jsou ideální pro servery, firmy a uživatele preferující stabilitu. Ne-LTS verze dostávají podporu kratší dobu (např. 9 měsíců) a obsahují novější, ale méně prověřený software."
+    },
+    {
+      "id": 6,
+      "question": "K čemu se Linux nejčastěji využívá v praxi?",
+      "answers": [
+        "Pouze pro domácí použití na desktopu",
+        "Servery (webové, databázové, souborové), cloudová infrastruktura, superpočítače, embedded zařízení (IoT, routery, Android), DevOps a kontejnerizace (Docker, Kubernetes)",
+        "Pouze jako herní platforma"
+      ],
+      "correct": 1,
+      "explanation": "Linux dominuje na serverech (přes 70 % webových serverů běží na Linuxu), pohání cloud (AWS, GCP, Azure), je základem Androidu, běží na superpočítačích (100 % TOP500), embedded zařízeních, a je klíčovou součástí DevOps ekosystému (Docker, Kubernetes)."
+    },
+    {
+      "id": 7,
+      "question": "Co znamená, že Linux má modulární monolitické jádro?",
+      "answers": [
+        "Jádro je rozděleno na samostatné procesy",
+        "Jádro je jeden celek (monolitické) běžící v režimu jádra, ale podporuje dynamické nahrávání a odebírání modulů (např. ovladačů) za běhu bez restartu systému",
+        "Každá aplikace má vlastní jádro"
+      ],
+      "correct": 1,
+      "explanation": "Linuxové jádro je monolitické – všechny základní služby (správa paměti, plánování procesů, souborový systém) běží v režimu jádra. Modularita umožňuje dynamicky přidávat/odebírat ovladače a další funkce (pomocí modprobe, insmod, rmmod) bez rekompilace nebo restartu jádra."
+    },
+    {
+      "id": 8,
+      "question": "Jakou licenci používá Linux a co to znamená?",
+      "answers": [
+        "MIT licenci – kdokoliv může kód použít bez omezení",
+        "GNU General Public License (GPL) – kód je volně dostupný, kdokoliv ho může upravovat a distribuovat, ale odvozená díla musí být také pod GPL licencí (copyleft)",
+        "Proprietární licenci – kód je uzavřený"
+      ],
+      "correct": 1,
+      "explanation": "Linux je licencován pod GPLv2, což je copyleft licence. Umožňuje volné použití, studium, modifikaci a distribuci kódu, ale vyžaduje, aby odvozená díla (modifikace jádra) byla také šířena pod GPL. To zajišťuje, že vylepšení se vrací zpět komunitě."
+    }
+  ]
+}

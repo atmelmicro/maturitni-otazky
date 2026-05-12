@@ -1,0 +1,93 @@
+{
+  "topic": "Operační systémy",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Která z následujících NENÍ základní funkcí operačního systému?",
+      "answers": [
+        "Správa procesů a přidělování procesorového času",
+        "Přímá komunikace s hardwarem bez ovladačů",
+        "Správa paměti a souborového systému"
+      ],
+      "correct": 1,
+      "explanation": "Operační systém komunikuje s hardwarem prostřednictvím ovladačů (driverů), nikoliv přímo. Mezi základní funkce OS patří správa procesů, správa paměti, správa souborového systému, správa vstupně-výstupních operací a uživatelské rozhraní."
+    },
+    {
+      "id": 2,
+      "question": "Co je to proces v kontextu operačních systémů?",
+      "answers": [
+        "Pouze spuštěný textový dokument",
+        "Běžící instance programu, která má vlastní adresní prostor, alokované zdroje a je evidována v Process Control Block (PCB)",
+        "Fyzická součást procesoru"
+      ],
+      "correct": 1,
+      "explanation": "Proces je instance spuštěného programu. Každý proces má vlastní adresní prostor, přidělené systémové zdroje, a jeho stav je definován v PCB (Process Control Block), který obsahuje PID, stav procesu, prioritu, obsah registrů CPU a informace o alokované paměti."
+    },
+    {
+      "id": 3,
+      "question": "Jaké jsou základní stavy procesu?",
+      "answers": [
+        "Zapnuto, vypnuto a restartováno",
+        "Nový (new), připravený (ready), běžící (running), čekající (waiting/blocked) a ukončený (terminated)",
+        "Pouze aktivní a neaktivní"
+      ],
+      "correct": 1,
+      "explanation": "Základními stavy procesu v operačním systému jsou: nový (právě vytvořený), připravený (čeká na přidělení CPU), běžící (právě vykonávaný), čekající/blokovaný (čeká na dokončení I/O operace) a ukončený (dokončil svou činnost)."
+    },
+    {
+      "id": 4,
+      "question": "Jaké informace obsahuje Process Control Block (PCB)?",
+      "answers": [
+        "Pouze jméno procesu a datum spuštění",
+        "PID, stav procesu, prioritu, hodnoty registrů CPU, informace o alokované paměti, seznam otevřených souborů a I/O zařízení",
+        "Jen seznam souborů, které proces vytvořil"
+      ],
+      "correct": 1,
+      "explanation": "PCB obsahuje kompletní informace o procesu: identifikátor (PID), aktuální stav, prioritu, obsah registrů CPU (pro obnovení kontextu), informace o paměti, účetní informace (využití CPU), a seznam přidělených zdrojů včetně otevřených souborů."
+    },
+    {
+      "id": 5,
+      "question": "Jaký je hlavní rozdíl mezi monolitickým jádrem a mikrojádrem?",
+      "answers": [
+        "Monolitické jádro je menší a jednodušší než mikrojádro",
+        "Monolitické jádro běží všechny systémové služby v režimu jádra, zatímco mikrojádro minimalizuje kód v režimu jádra a většinu služeb přesouvá do uživatelského prostoru",
+        "Mikrojádro je starší technologie, která se již nepoužívá"
+      ],
+      "correct": 1,
+      "explanation": "Monolitické jádro (Linux, starší Unix) integruje všechny služby (správu paměti, souborový systém, síťování) do režimu jádra pro vyšší výkon. Mikrojádro (MINIX, QNX) udržuje v jádře jen nejnutnější funkce (IPC, plánování) a ostatní služby běží jako procesy v uživatelském režimu, což zvyšuje stabilitu a bezpečnost."
+    },
+    {
+      "id": 6,
+      "question": "Mezi jaké druhy operačních systémů patří MS-DOS?",
+      "answers": [
+        "Multitaskingový operační systém s grafickým rozhraním",
+        "Jednoúlohový operační systém s příkazovým řádkem",
+        "Mobilní operační systém"
+      ],
+      "correct": 1,
+      "explanation": "MS-DOS je jednoúlohový operační systém – v jeden okamžik může běžet pouze jeden program. Ovládá se pomocí příkazového řádku (CLI). Patří mezi nejstarší typy OS, předcházel multitaskingovým systémům jako Windows."
+    },
+    {
+      "id": 7,
+      "question": "Který typ operačních systémů umožňuje běh více úloh současně na jednom procesoru?",
+      "answers": [
+        "Dávkové operační systémy (batch processing)",
+        "Multitaskingové operační systémy s preemptivním nebo kooperativním multitaskingem",
+        "Embedded systémy bez operačního systému"
+      ],
+      "correct": 1,
+      "explanation": "Multitaskingové OS umožňují zdánlivě současný běh více procesů pomocí rychlého přepínání mezi nimi. Preemptivní multitasking (moderní systémy) dává OS kontrolu nad přepínáním, zatímco kooperativní multitasking (starší systémy) vyžaduje, aby procesy samy uvolnily procesor."
+    },
+    {
+      "id": 8,
+      "question": "Jakou výhodu má mikrokernelová architektura oproti monolitické?",
+      "answers": [
+        "Je výkonnější, protože všechny služby běží v režimu jádra",
+        "Vyšší stabilita a bezpečnost – selhání služby v uživatelském režimu nezpůsobí pád celého systému",
+        "Podporuje pouze jednoprocesorové systémy"
+      ],
+      "correct": 1,
+      "explanation": "Hlavní výhodou mikrokernalu je robustnost: pokud selže nějaká služba běžící v uživatelském režimu (např. ovladač), systém jako celek zůstává funkční. U monolitického jádra chyba v ovladači může způsobit kernel panic. Nevýhodou mikrokernalu je režie IPC komunikace, což snižuje výkon."
+    }
+  ]
+}

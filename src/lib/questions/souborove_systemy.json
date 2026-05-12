@@ -1,0 +1,85 @@
+{
+  "topic": "Souborové systémy",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaká je hlavní úloha souborového systému?",
+      "answers": [
+        "Pouze formátování pevného disku",
+        "Organizace a správa dat na úložném zařízení – ukládání, čtení, mazání souborů, správa oprávnění a metadat",
+        "Zabraňuje virům v přístupu k datům"
+      ],
+      "correct": 1,
+      "explanation": "Souborový systém organizuje data na disku do souborů a adresářů, spravuje volné místo, metadata (název, velikost, datum, oprávnění), a poskytuje rozhraní pro práci se soubory. Zajišťuje integritu dat a umožňuje jejich sdílení mezi procesy."
+    },
+    {
+      "id": 2,
+      "question": "Který souborový systém je výchozí pro Windows?",
+      "answers": ["ext4", "APFS", "NTFS"],
+      "correct": 2,
+      "explanation": "NTFS (New Technology File System) je výchozí souborový systém pro Windows od verze NT. Podporuje žurnálování, oprávnění ACL, šifrování EFS, kompresi, diskové kvóty a velké soubory (až 16 EB). Ext4 je výchozí pro Linux, APFS pro macOS."
+    },
+    {
+      "id": 3,
+      "question": "Co je VFS (Virtual File System) v OS Linux?",
+      "answers": [
+        "Virtuální soubor uložený na disku",
+        "Abstraktní vrstva v jádře Linuxu, která poskytuje jednotné rozhraní pro všechny souborové systémy – aplikace pracují s jednotným API bez ohledu na konkrétní typ FS (ext4, NTFS, NFS apod.)",
+        "Zálohovací nástroj"
+      ],
+      "correct": 1,
+      "explanation": "VFS je abstraktní vrstva v jádře, která umožňuje jednotný přístup k různým souborovým systémům. Když aplikace zavolá open() nebo read(), VFS přeloží požadavek na konkrétní operace daného FS. Umožňuje např. připojení (mount) různých FS do jednoho adresářového stromu."
+    },
+    {
+      "id": 4,
+      "question": "Jaké komunikační mechanismy v OS Linux mají vazbu na souborový systém?",
+      "answers": [
+        "Pouze TCP/IP sockety",
+        "Roury (pipes), fronty zpráv (message queues), sockety a sdílená paměť – tyto IPC mechanismy se v Linuxu reprezentují jako soubory (např. pojmenované roury a Unix sockety ve FS)",
+        "Linux nemá žádné IPC mechanismy"
+      ],
+      "correct": 1,
+      "explanation": "V Linuxu je „všechno soubor“ – i IPC mechanismy. Pojmenované roury (FIFO) existují v souborovém systému, Unix Domain Sockety mají svůj souborový uzel. Anonymní roury a message queues sice nejsou viditelné ve FS, ale využívají VFS infrastrukturu jádra."
+    },
+    {
+      "id": 5,
+      "question": "Jak funguje NTFS při správě oprávnění?",
+      "answers": [
+        "NTFS nepodporuje žádná oprávnění",
+        "Pomocí ACL (Access Control List) – každý soubor a složka má seznam oprávnění definující, kdo může data číst, zapisovat, spouštět; oprávnění lze dědit z nadřazených složek",
+        "Používá pouze atribut 'pouze pro čtení'"
+      ],
+      "correct": 1,
+      "explanation": "NTFS implementuje detailní systém oprávnění pomocí ACL. Každý soubor/složka má DACL (Discretionary ACL) definující přístupová práva pro uživatele a skupiny (čtení, zápis, spuštění, změna, plná kontrola). Dědičnost umožňuje nastavit oprávnění na složce a nechat je automaticky aplikovat na podřízené položky."
+    },
+    {
+      "id": 6,
+      "question": "Jak se chovají NTFS oprávnění při přesunu souboru v rámci stejného svazku?",
+      "answers": [
+        "Soubor získá výchozí oprávnění cílové složky",
+        "Soubor si zachová své původní oprávnění, protože při přesunu v rámci stejného svazku se nemění umístění dat, pouze ukazatel v MFT",
+        "Oprávnění se automaticky smažou"
+      ],
+      "correct": 1,
+      "explanation": "Při přesunu souboru v rámci stejného NTFS svazku si soubor zachová původní oprávnění – operační systém pouze změní ukazatel v MFT (Master File Table). Při kopírování (nebo přesunu mezi svazky) soubor zdědí oprávnění cílové složky, protože se vytváří nový soubor."
+    },
+    {
+      "id": 7,
+      "question": "Jak se chovají NTFS oprávnění při kopírování nebo přesunu na jiný svazek?",
+      "answers": [
+        "Soubor si vždy zachová původní oprávnění",
+        "Soubor zdědí oprávnění cílové složky, protože se vytváří zcela nový soubor na cílovém svazku",
+        "Oprávnění se zruší a soubor je přístupný všem"
+      ],
+      "correct": 1,
+      "explanation": "Při kopírování (nebo přesunu mezi různými NTFS svazky) vzniká nový soubor, který zdědí oprávnění cílové složky. Původní oprávnění se nepřenášejí. To je důležité pro správce při plánování migrací dat mezi disky."
+    },
+    {
+      "id": 8,
+      "question": "Které souborové systémy se běžně používají v Linuxu?",
+      "answers": ["FAT32 a exFAT", "NTFS a ReFS", "ext4, XFS, Btrfs a ZFS"],
+      "correct": 2,
+      "explanation": "Ext4 je nejrozšířenější výchozí FS pro Linux s žurnálováním a podporou velkých souborů. XFS je vhodný pro velké soubory a serverová prostředí. Btrfs nabízí snapshoty a kontrolní součty. ZFS (původně Solaris) poskytuje pokročilou ochranu dat, kompresi a deduplikaci."
+    }
+  ]
+}

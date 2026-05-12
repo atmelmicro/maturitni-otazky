@@ -1,0 +1,89 @@
+{
+  "topic": "PSQL(4): RDBMS a jazyk SQL",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co je to relační databáze?",
+      "answers": [
+        "Databáze bez struktury",
+        "Databáze organizující data do tabulek s řádky a sloupci, kde tabulky jsou propojeny pomocí cizích klíčů (relací); zajišťuje integritu dat pomocí ACID vlastností",
+        "Systém pro ukládání souborů"
+      ],
+      "correct": 1,
+      "explanation": "Relační databáze (RDBMS) ukládá data do strukturovaných tabulek (relací). Každá tabulka má definované sloupce (atributy) a řádky (záznamy). Tabulky jsou propojeny relacemi (1:1, 1:N, M:N) pomocí primárních a cizích klíčů. Příklady: MySQL, PostgreSQL, Oracle, MS SQL Server."
+    },
+    {
+      "id": 2,
+      "question": "Který příkaz SQL se používá pro získání dat?",
+      "answers": ["INSERT", "SELECT", "UPDATE"],
+      "correct": 1,
+      "explanation": "SELECT je základní příkaz pro dotazování. Syntaxe: SELECT sloupce FROM tabulka WHERE podmínka ORDER BY sloupec. Lze kombinovat s JOIN (spojování tabulek), GROUP BY (agregace), HAVING (filtrování skupin), LIMIT (omezení počtu řádků) a poddotazy."
+    },
+    {
+      "id": 3,
+      "question": "K čemu slouží JOIN v SQL?",
+      "answers": [
+        "K mazání záznamů z tabulky",
+        "Ke spojování dat ze dvou nebo více tabulek na základě společné podmínky (typicky cizího klíče); typy: INNER JOIN (jen shodné), LEFT JOIN (vše z levé + shodné z pravé), RIGHT JOIN, FULL OUTER JOIN",
+        "K vytváření nových tabulek"
+      ],
+      "correct": 1,
+      "explanation": "JOIN umožňuje kombinovat data z více tabulek. INNER JOIN vrátí jen řádky, kde je shoda v obou tabulkách. LEFT JOIN vrátí všechny řádky z levé tabulky a odpovídající z pravé (NULL, kde není shoda). RIGHT JOIN obráceně. CROSS JOIN vytvoří kartézský součin."
+    },
+    {
+      "id": 4,
+      "question": "Co dělají agregační funkce v SQL?",
+      "answers": [
+        "Mění strukturu tabulek",
+        "Provádějí výpočty nad skupinami řádků – COUNT (počet), SUM (součet), AVG (průměr), MIN (minimum), MAX (maximum); používají se s GROUP BY pro agregaci podle kategorií",
+        "Připojují se k databázi"
+      ],
+      "correct": 1,
+      "explanation": "Agregační funkce sumarizují data: COUNT(*) – počet řádků, SUM(sloupec) – součet hodnot, AVG(sloupec) – průměr, MIN/MAX – minimum/maximum. GROUP BY rozděluje data do skupin (např. podle kategorie) a agregační funkce počítá pro každou skupinu zvlášť."
+    },
+    {
+      "id": 5,
+      "question": "Jaký je rozdíl mezi WHERE a HAVING?",
+      "answers": [
+        "Jsou identické",
+        "WHERE filtruje jednotlivé řádky PŘED agregací; HAVING filtruje skupiny PO agregaci (po GROUP BY) – např. HAVING COUNT(*) > 5 zobrazí jen skupiny s více než 5 řádky",
+        "HAVING se používá jen s JOIN"
+      ],
+      "correct": 1,
+      "explanation": "WHERE filtruje původní řádky před seskupením (nelze použít agregační funkce). HAVING filtruje výsledné skupiny po aplikaci GROUP BY a lze v něm použít agregační funkce. SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY – toto je standardní pořadí klauzulí."
+    },
+    {
+      "id": 6,
+      "question": "K čemu slouží aliasy (AS) v SQL?",
+      "answers": [
+        "K šifrování dat",
+        "K dočasnému přejmenování sloupců nebo tabulek v dotazu pro lepší čitelnost – např. SELECT jmeno AS 'Jméno', cena * 1.2 AS 'Cena s DPH' FROM produkt; aliasy platí jen v rámci dotazu",
+        "K vytvoření zálohy tabulky"
+      ],
+      "correct": 1,
+      "explanation": "Aliasy (AS) dočasně přejmenují sloupec nebo tabulku ve výstupu dotazu. Užitečné pro: 1) čitelnější názvy výstupních sloupců, 2) zkrácení názvů při JOINech, 3) pojmenování vypočítaných sloupců, 4) self-join, kde potřebujeme rozlišit dvě instance téže tabulky."
+    },
+    {
+      "id": 7,
+      "question": "Co dělá příkaz INSERT?",
+      "answers": [
+        "Maže data z tabulky",
+        "Vkládá nový řádek (záznam) do tabulky – INSERT INTO tabulka (sloupec1, sloupec2) VALUES (hodnota1, hodnota2); lze vložit i více řádků najednou",
+        "Zobrazuje data"
+      ],
+      "correct": 1,
+      "explanation": "INSERT přidává nové záznamy do tabulky. Lze specifikovat konkrétní sloupce (nepovinné musí mít hodnotu) nebo vložit všechny sloupce. VALUES pro jednotlivé řádky, INSERT ... SELECT pro kopírování z jiné tabulky. Databáze kontroluje integritní omezení (NOT NULL, UNIQUE, FK)."
+    },
+    {
+      "id": 8,
+      "question": "Co jsou to SQL operátory?",
+      "answers": [
+        "Pouze matematické symboly",
+        "Symboly a klíčová slova pro porovnávání, výpočty a logické operace: aritmetické (+ - * /), porovnávací (= <> < > <= >=), logické (AND, OR, NOT), IN, BETWEEN, LIKE pro vzory, IS NULL pro kontrolu nulových hodnot",
+        "Operátory SQL neexistují"
+      ],
+      "correct": 1,
+      "explanation": "SQL operátory umožňují podmínky v dotazech: porovnávací (=, <>, <, >, <=, >=), logické (AND, OR, NOT), IN (patří do množiny), BETWEEN (v rozsahu), LIKE (shoda vzoru, % = libovolný text, _ = jeden znak), IS NULL/IS NOT NULL. Používají se hlavně v WHERE a JOIN ON."
+    }
+  ]
+}

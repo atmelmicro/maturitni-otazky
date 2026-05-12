@@ -1,0 +1,89 @@
+{
+  "topic": "CPR(3): Základy programování",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co je to proměnná v programování?",
+      "answers": [
+        "Konstanta, která se nikdy nemění",
+        "Pojmenované místo v paměti, které uchovává hodnotu a může být během běhu programu měněno",
+        "Název souboru na disku"
+      ],
+      "correct": 1,
+      "explanation": "Proměnná je pojmenovaný paměťový prostor (identifikátor), který má datový typ a hodnotu. Hodnotu lze během běhu programu měnit. Každá proměnná má své jméno, typ, hodnotu a adresu v paměti."
+    },
+    {
+      "id": 2,
+      "question": "Která konstrukce slouží k větvení programu?",
+      "answers": ["for cyklus", "if/else podmínka", "while cyklus"],
+      "correct": 1,
+      "explanation": "if/else (případně switch/case) je základní konstrukce pro větvení – na základě vyhodnocení podmínky (true/false) program vykoná různé větve kódu. Cykly (for, while) naproti tomu slouží pro opakované vykonávání bloku kódu."
+    },
+    {
+      "id": 3,
+      "question": "Který cyklus se použije, když předem neznáme počet iterací?",
+      "answers": [
+        "for cyklus s pevným rozsahem",
+        "while cyklus (dokud platí podmínka)",
+        "switch konstrukce"
+      ],
+      "correct": 1,
+      "explanation": "while cyklus opakuje blok kódu, dokud je podmínka pravdivá. Je vhodný, když neznáme počet opakování – např. čtení souboru, dokud nedojdeme na konec, nebo čekání na vstup od uživatele. for cyklus se typicky používá, když známe počet iterací."
+    },
+    {
+      "id": 4,
+      "question": "Co je to metoda (funkce) v programování?",
+      "answers": [
+        "Globální proměnná přístupná odkudkoliv",
+        "Pojmenovaný blok kódu, který provádí určitou operaci, může přijímat parametry a vracet hodnotu; umožňuje znovupoužitelnost a modularizaci kódu",
+        "Komentář v kódu"
+      ],
+      "correct": 1,
+      "explanation": "Metoda (funkce) je základní stavební blok programu – pojmenovaná sekvence příkazů, která může přijímat vstupní parametry, provádět operace a vracet výsledek. Hlavní výhody: modularita, znovupoužitelnost, lepší čitelnost a snadnější testování."
+    },
+    {
+      "id": 5,
+      "question": "Co popisuje pojem 'řízení toku programu'?",
+      "answers": [
+        "Jak rychle program běží",
+        "Pořadí, ve kterém se vykonávají jednotlivé příkazy – sekvence, podmínky (if/else, switch), cykly (for, while, do-while) a volání metod",
+        "Způsob, jakým se program instaluje"
+      ],
+      "correct": 1,
+      "explanation": "Řízení toku (control flow) určuje cestu, kterou program prochází. Základní konstrukce: sekvence (příkazy jdou za sebou), podmínky (větvení podle podmínky), cykly (opakování), a volání metod (přesun vykonávání na jiné místo s návratem)."
+    },
+    {
+      "id": 6,
+      "question": "Jaké jsou základní koncepty programování?",
+      "answers": [
+        "Pouze objektově orientované programování",
+        "Sekvence, podmínky, cykly, proměnné, datové typy, metody/funkce, vstup a výstup – tyto koncepty tvoří základ všech programovacích paradigmat",
+        "Programování se skládá pouze z tříd a objektů"
+      ],
+      "correct": 1,
+      "explanation": "Bez ohledu na paradigma (procedurální, OOP, funkcionální) sdílí programování základní koncepty: proměnné pro ukládání dat, operátory pro práci s daty, řídící konstrukce pro tok programu, funkce/metody pro organizaci kódu, a vstup/výstup pro interakci s okolím."
+    },
+    {
+      "id": 7,
+      "question": "Co je to deklarace a inicializace proměnné?",
+      "answers": [
+        "Deklarace a inicializace je totéž",
+        "Deklarace oznamuje existenci proměnné a její typ; inicializace je první přiřazení hodnoty do proměnné – lze je provést zvlášť nebo najednou",
+        "Deklarace znamená smazání proměnné"
+      ],
+      "correct": 1,
+      "explanation": "Deklarace (int x;) říká kompilátoru, že proměnná x typu int existuje. Inicializace (x = 5;) je první přiřazení hodnoty. Lze je spojit: int x = 5;. Použití neinicializované proměnné vede k chybám (v některých jazycích nedefinované chování, v jiných kompilační chyba)."
+    },
+    {
+      "id": 8,
+      "question": "Proč se v programování používají metody/funkce?",
+      "answers": [
+        "Protože to vyžaduje syntaxe jazyka",
+        "Pro znovupoužitelnost kódu, modularitu (rozdělení problému na menší části), lepší čitelnost, snadnější testování a údržbu – metoda se napíše jednou a volá mnohokrát",
+        "Metody slouží výhradně k matematickým výpočtům"
+      ],
+      "correct": 1,
+      "explanation": "Metody/funkce jsou základním prostředkem abstrakce v programování. Umožňují: 1) znovupoužitelnost (DRY princip – Don't Repeat Yourself), 2) rozdělení komplexního problému na menší podproblémy, 3) zapouzdření implementace, 4) snadnější testování izolovaných jednotek."
+    }
+  ]
+}

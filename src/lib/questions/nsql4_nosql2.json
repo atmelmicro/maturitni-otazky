@@ -1,0 +1,81 @@
+{
+  "topic": "NSQL(4): NoSQL 2",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co je to dokumentová databáze?",
+      "answers": [
+        "Databáze pro ukládání PDF souborů",
+        "NoSQL databáze ukládající data jako dokumenty (nejčastěji JSON/BSON); každý dokument může mít odlišnou strukturu, dokumenty lze vnořovat; umožňuje dotazování na pole uvnitř dokumentu",
+        "Stejné jako relační databáze"
+      ],
+      "correct": 1,
+      "explanation": "Dokumentové databáze (MongoDB, CouchDB, Firebase) ukládají data jako semi-strukturované dokumenty (JSON/BSON). Každý dokument je samostatná entita s vlastní strukturou. Podporují vnořené objekty (embedded documents) a pole. Dotazování je možné na libovolné pole uvnitř dokumentu. Žádné pevné schéma."
+    },
+    {
+      "id": 2,
+      "question": "Která je nejznámější dokumentová databáze?",
+      "answers": ["Redis", "MongoDB", "Neo4j"],
+      "correct": 1,
+      "explanation": "MongoDB je nejpopulárnější dokumentová NoSQL databáze. Ukládá data v BSON formátu (Binary JSON) v kolekcích. Nabízí bohatý dotazovací jazyk, indexy, agregační pipeline, replikaci (replica set) a horizontální škálování (sharding). Je open-source a široce používaná ve webových a mobilních aplikacích."
+    },
+    {
+      "id": 3,
+      "question": "Jaký je vhodný případ nasazení pro MongoDB?",
+      "answers": [
+        "Finanční transakce vyžadující ACID",
+        "Obsahové weby (CMS), katalogy produktů, uživatelské profily, IoT data, logování – kde je struktura dat flexibilní a dokumenty se často čtou/vytvářejí celé najednou",
+        "Pouze malé statické weby"
+      ],
+      "correct": 1,
+      "explanation": "MongoDB je ideální pro: obsahové weby a CMS (každá stránka je dokument), e-shopové katalogy (produkt se všemi variantami v jednom dokumentu), uživatelské profily (flexibilní pole), logování (obrovský objem zápisů), IoT a mobilní aplikace (flexibilní datové modely). Nevhodné pro silně relační data."
+    },
+    {
+      "id": 4,
+      "question": "Co je to grafová databáze?",
+      "answers": [
+        "Databáze pro ukládání obrázků",
+        "NoSQL databáze ukládající data jako uzly (entity) a hrany (vztahy) – optimalizovaná pro dotazy na vztahy mezi entitami, např. 'najdi všechny přátele mých přátel'; příklady: Neo4j, Amazon Neptune",
+        "Databáze pro grafické designéry"
+      ],
+      "correct": 1,
+      "explanation": "Grafové databáze (Neo4j, Amazon Neptune, ArangoDB) modelují data jako graf: uzly (nodes) reprezentují entity (osoba, firma, produkt), hrany (edges/relationships) reprezentují vztahy mezi nimi (zná se, koupil, patří do). Každá hrana má typ a směr. Dotazovací jazyky: Cypher (Neo4j), Gremlin, SPARQL."
+    },
+    {
+      "id": 5,
+      "question": "Pro jaké scénáře je vhodná grafová databáze?",
+      "answers": [
+        "Pro ukládání session dat",
+        "Sociální sítě (vztahy mezi uživateli), doporučovací systémy (související produkty), detekce podvodů (podezřelé transakční vzorce), znalostní grafy, síťové topologie a analýza závislostí",
+        "Pro jednoduché CRUD operace"
+      ],
+      "correct": 1,
+      "explanation": "Grafové databáze excelují tam, kde jsou klíčem data vztahy: sociální sítě (přátelé přátel), doporučovací systémy (uživatelé co koupili X, koupili i Y), detekce podvodů (cykly a vzory v transakcích), organizační struktury, road/mapové aplikace (nejkratší cesta), znalostní grafy."
+    },
+    {
+      "id": 6,
+      "question": "Jakou syntaxí se dotazuje v Neo4j?",
+      "answers": ["SQL", "Cypher (MATCH (n)-[r]->... RETURN ...)", "JavaScript"],
+      "correct": 1,
+      "explanation": "Neo4j používá deklarativní dotazovací jazyk Cypher, který syntaxí připomíná ASCII art: MATCH (osoba:Uzivatel {jmeno:'Jan'})-[:ZNA_SE]->(pratel) RETURN pritel.jmeno. Uzly v (), hrany v [], typy s dvojtečkou."
+    },
+    {
+      "id": 7,
+      "question": "Jaký je rozdíl mezi dokumentovou a grafovou databází?",
+      "answers": [
+        "Žádný, obě ukládají data stejně",
+        "Dokumentová DB optimalizuje dotazy na obsah dokumentů a jejich pole; grafová DB optimalizuje dotazy na vztahy a procházení mezi entitami – např. hledání cesty nebo sousedů je v grafové DB řádově rychlejší",
+        "Grafová DB je podmnožinou dokumentové"
+      ],
+      "correct": 1,
+      "explanation": "Dokumentové DB (MongoDB) jsou dobré pro komplexní objekty, ale drahé operace JOIN přes dokumenty. Grafové DB (Neo4j) ukládají vztahy jako first-class objekty – procházení grafu (např. 6 úrovní vztahů) je díky index-free adjacency extrémně rychlé. Volba závisí na povaze dotazů."
+    },
+    {
+      "id": 8,
+      "question": "Kterou NoSQL databázi zvolíte pro sociální síť s funkcemi 'přátelé přátel' a 'doporučení kontaktů'?",
+      "answers": ["Redis (klíč-hodnota)", "Grafovou databázi (Neo4j)", "Cassandru (sloupcovou)"],
+      "correct": 1,
+      "explanation": "Pro sociální síť, kde klíčové dotazy zahrnují vztahy ('přátelé mých přátel', 'společné kontakty', 'doporučení na základě sdílených zájmů'), je grafová databáze nejlepší volbou. Procházení vztahů v grafu je díky index-free adjacency O(1) na hranu, zatímco v relační DB by vyžadovalo drahé JOINy."
+    }
+  ]
+}

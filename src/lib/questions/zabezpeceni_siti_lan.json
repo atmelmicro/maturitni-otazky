@@ -1,0 +1,89 @@
+{
+  "topic": "Zabezpečení sítí LAN",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co znamená triáda CIA v kontextu bezpečnosti?",
+      "answers": [
+        "Central Intelligence Agency – americká zpravodajská služba",
+        "Confidentiality (Důvěrnost), Integrity (Integrita), Availability (Dostupnost) – tři základní bezpečnostní cíle",
+        "Certified Internet administrator – certifikace správce sítě"
+      ],
+      "correct": 1,
+      "explanation": "Triáda CIA představuje tři základní pilíře informační bezpečnosti: Důvěrnost (data jsou dostupná jen oprávněným osobám), Integrita (data nebyla neoprávněně změněna) a Dostupnost (data jsou dostupná, když jsou potřeba)."
+    },
+    {
+      "id": 2,
+      "question": "Co je potenciálním cílem útoku v LAN sítích?",
+      "answers": [
+        "Pouze server",
+        "Síťová infrastruktura (switche, routery), koncová zařízení, síťové služby (DHCP, DNS), data, uživatelské účty a dostupnost sítě",
+        "Pouze tiskárny"
+      ],
+      "correct": 1,
+      "explanation": "Útočník může cílit na více prvků LAN: aktivní prvky (switch, router – např. ARP spoofing), služby (DHCP starvation, DNS poisoning), koncová zařízení (malware, phishing), samotná data (krádež nebo modifikace), nebo dostupnost (DoS útoky). Obrana musí být vícevrstvá."
+    },
+    {
+      "id": 3,
+      "question": "Co je ARP spoofing (ARP poisoning) a jak se mu bránit?",
+      "answers": [
+        "Legitimní metoda přidělování IP adres",
+        "Útočník posílá falešné ARP odpovědi, čímž přesměruje provoz oběti přes svůj počítač (MITM); obrana zahrnuje statické ARP záznamy, ARP inspection na switchi (DAI – Dynamic ARP Inspection) a šifrování",
+        "Způsob zrychlení sítě"
+      ],
+      "correct": 1,
+      "explanation": "ARP spoofing zneužívá nemožnost ověřit pravost ARP odpovědí. Útočník tvrdí, že jeho MAC adresa patří k IP adrese brány, čímž se vloží mezi oběť a bránu. Obrana: Dynamic ARP Inspection na switchi ověřuje ARP pakety proti DHCP snooping databázi. Statické ARP záznamy a šifrování (HTTPS, VPN) také pomáhají."
+    },
+    {
+      "id": 4,
+      "question": "Co je STP attack a jak se mu bránit?",
+      "answers": [
+        "Útok na fyzickou vrstvu kabeláže",
+        "Útočník posílá podvodné BPDU rámce, aby se stal root bridgem a přesměroval provoz; obrana: BPDU Guard na přístupových portech, Root Guard, PortFast s ochranou",
+        "Útok na Wi-Fi šifrování"
+      ],
+      "correct": 1,
+      "explanation": "STP (Spanning Tree Protocol) útok spočívá v posílání falešných BPDU (Bridge Protocol Data Unit) rámců, aby útočníkův switch získal roli root bridge. Tím může přesměrovat provoz přes sebe a odposlouchávat ho. Obranou je BPDU Guard na přístupových portech, Root Guard a PortFast."
+    },
+    {
+      "id": 5,
+      "question": "Co je DHCP starvation/poisoning attack?",
+      "answers": [
+        "Útok, který způsobí fyzické poškození DHCP serveru",
+        "Útočník vyčerpá pool dostupných IP adres falešnými DHCP požadavky (starvation) a následně spustí vlastní falešný DHCP server poskytující podvodné adresy a DNS (poisoning); obranou je DHCP Snooping na switchi",
+        "Legální způsob, jak získat více IP adres"
+      ],
+      "correct": 1,
+      "explanation": "DHCP starvation útok spočívá v odeslání velkého množství DHCP Discover zpráv s falešnými MAC adresami, čímž se vyčerpají volné IP adresy. Následně útočník spustí podvodný DHCP server, který klientům poskytne falešnou gateway nebo DNS. Obrana: DHCP Snooping na switchi důvěřuje pouze autorizovaným DHCP serverům."
+    },
+    {
+      "id": 6,
+      "question": "Která Shared Key Authentication metoda pro Wi-Fi je považována za bezpečnou?",
+      "answers": ["WEP", "WPA2 s AES šifrováním a WPA3", "WEP s delším klíčem"],
+      "correct": 1,
+      "explanation": "WEP (Wired Equivalent Privacy) je dnes považován za zcela prolomený a nebezpečný. WPA2 s AES-CCMP je stále bezpečný, WPA3 přináší vylepšení jako SAE (Simultaneous Authentication of Equals) a povinnou ochranu proti offline slovníkovým útokům. WPA3 je aktuálním standardem pro bezpečné Wi-Fi."
+    },
+    {
+      "id": 7,
+      "question": "Jaký je rozdíl mezi TKIP a AES šifrováním ve WLAN?",
+      "answers": [
+        "TKIP je novější a bezpečnější než AES",
+        "TKIP (Temporal Key Integrity Protocol) byl dočasným řešením pro nahrazení WEP – je slabší a pomalejší; AES-CCMP je moderní bloková šifra, rychlejší a bezpečnější, vyžaduje hardwarovou podporu",
+        "Oba jsou identické, jen jinak pojmenované"
+      ],
+      "correct": 1,
+      "explanation": "TKIP byl vyvinut jako rychlá náhrada za prolomený WEP na existujícím hardwaru – používá stejný RC4 proudový algoritmus, ale s vylepšenou správou klíčů. AES-CCMP je zcela nové šifrování založené na standardu AES (128bitový blok), vyžaduje hardwarovou podporu a je výrazně bezpečnější i rychlejší."
+    },
+    {
+      "id": 8,
+      "question": "Jaké zásady platí pro zabezpečení Wi-Fi sítě?",
+      "answers": [
+        "Stačí zapnout Wi-Fi a připojit zařízení",
+        "Používat WPA2/WPA3 s AES, silné heslo (min. 12 znaků), změnit výchozí SSID, skrýt SSID, zakázat WPS, filtrovat MAC adresy (doplňkově), pravidelná aktualizace firmwaru AP",
+        "Wi-Fi síť nelze plně zabezpečit, takže ochrana nemá smysl"
+      ],
+      "correct": 1,
+      "explanation": "Pro bezpečnou Wi-Fi síť je zásadní: použít WPA2/WPA3 s AES, silné heslo (min. 12 znaků), změnit výchozí admin heslo a SSID, zakázat WPS (zranitelnost PIN metody), pravidelná aktualizace firmwaru. Filtrování MAC adres poskytuje pouze minimální ochranu (MAC lze podvrhnout)."
+    }
+  ]
+}

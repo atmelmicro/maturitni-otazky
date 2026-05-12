@@ -1,0 +1,81 @@
+{
+  "topic": "Periferní zařízení",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Do jaké kategorie periferií patří klávesnice a myš?",
+      "answers": ["Výstupní periferie", "Vstupní periferie", "Komunikační periferie"],
+      "correct": 1,
+      "explanation": "Klávesnice a myš jsou vstupní periferie – jejich účelem je předávat data od uživatele do počítače. Výstupní periferie (monitor, tiskárna) zobrazují data z počítače. Existují i vstupně-výstupní periferie (např. dotyková obrazovka, externí disk)."
+    },
+    {
+      "id": 2,
+      "question": "Jaký je hlavní rozdíl mezi USB a Thunderbolt?",
+      "answers": [
+        "USB je bezdrátové, Thunderbolt je kabelové rozhraní",
+        "Thunderbolt nabízí vyšší přenosovou rychlost, podporuje PCIe protokol a umožňuje řetězení zařízení (daisy chain)",
+        "USB používá výhradně optické kabely"
+      ],
+      "correct": 1,
+      "explanation": "Thunderbolt (zejména verze 3 a 4) dosahuje rychlosti až 40 Gbps, zatímco USB 3.2 typicky 10–20 Gbps. Thunderbolt navíc podporuje protokol PCIe, což umožňuje připojení externích grafických karet, a umožňuje řetězení až 6 zařízení přes jeden port."
+    },
+    {
+      "id": 3,
+      "question": "Jaké přenosové rychlosti nabízí USB 3.2 Gen 2×2?",
+      "answers": ["480 Mbps", "Až 20 Gbps pomocí dvou datových párů", "100 Mbps"],
+      "correct": 1,
+      "explanation": "USB 3.2 Gen 2×2 využívá dva datové kanály po 10 Gbps, čímž dosahuje celkové přenosové rychlosti až 20 Gbps. Vyžaduje kabel s USB-C konektorem na obou stranách. USB 3.2 Gen 1 má 5 Gbps, Gen 2 má 10 Gbps."
+    },
+    {
+      "id": 4,
+      "question": "Jaký je průběh instalace periferie na OS Windows?",
+      "answers": [
+        "Stačí zařízení fyzicky připojit, nic dalšího není potřeba",
+        "Systém detekuje nové zařízení, vyhledá vhodný ovladač (driver), nainstaluje ho a zařízení je připraveno k použití",
+        "Je nutné restartovat počítač do BIOSu a zařízení povolit"
+      ],
+      "correct": 1,
+      "explanation": "Windows po připojení nové periferie automaticky detekuje zařízení přes Plug & Play. Nejprve hledá ovladač ve vlastní databázi, poté na Windows Update. Pokud nenajde vhodný ovladač, vyzve uživatele k jeho ruční instalaci. Po úspěšné instalaci je zařízení připraveno."
+    },
+    {
+      "id": 5,
+      "question": "Jak se liší instalace periferie na OS Linux oproti Windows?",
+      "answers": [
+        "Linux nepodporuje žádné periferie",
+        "Linux používá balíčkovací systém (např. APT, YUM) a ovladače jsou často součástí jádra; udev démon automaticky detekuje a konfiguruje zařízení",
+        "Na Linuxu se ovladače instalují výhradně z Windows Update"
+      ],
+      "correct": 1,
+      "explanation": "V Linuxu je většina ovladačů integrována přímo v jádře. Démon udev detekuje připojená zařízení a automaticky vytváří soubory zařízení v /dev. Pro proprietární ovladače se používají balíčkovací systémy (apt, dnf) nebo DKMS (Dynamic Kernel Module Support)."
+    },
+    {
+      "id": 6,
+      "question": "Co je to démon udev v OS Linux a jakou plní roli?",
+      "answers": [
+        "Je to antivirový program",
+        "Spravuje souborový systém a vytváří uživatelské účty",
+        "Dynamicky spravuje soubory zařízení v /dev – detekuje připojení/odpojení hardware a na základě pravidel vytváří příslušné device nody"
+      ],
+      "correct": 2,
+      "explanation": "udev je démon (služba na pozadí), který reaguje na hardwarové události. Při připojení zařízení (např. USB disk, klávesnice) automaticky vytvoří odpovídající soubor v /dev/, nastaví oprávnění a může spustit další skripty podle definovaných pravidel."
+    },
+    {
+      "id": 7,
+      "question": "Které zařízení patří do kategorie výstupních periferií?",
+      "answers": ["Skener", "Monitor a tiskárna", "USB flash disk"],
+      "correct": 1,
+      "explanation": "Monitor a tiskárna zobrazují/tisknou data z počítače směrem k uživateli, proto jsou výstupními periferiemi. Skener je vstupní periferie (snímá data do počítače) a USB flash disk je paměťové/vstupně-výstupní zařízení."
+    },
+    {
+      "id": 8,
+      "question": "Co umožňuje Thunderbolt 4 oproti starším verzím?",
+      "answers": [
+        "Je pomalejší, ale levnější",
+        "Podporuje PCIe rychlost až 32 Gbps, podporuje dva 4K monitory nebo jeden 8K monitor, je zpětně kompatibilní s USB4 a poskytuje nabíjení až 100 W",
+        "Funguje pouze s Apple zařízeními"
+      ],
+      "correct": 1,
+      "explanation": "Thunderbolt 4 nabízí 40 Gbps přenosovou rychlost, podporu dvou 4K monitorů (nebo jednoho 8K), minimálně 32 Gbps propustnost pro PCIe pro externí GPU, zpětnou kompatibilitu s USB4, USB 3.2 a Thunderbolt 3, a povinnou podporu nabíjení až 100 W."
+    }
+  ]
+}

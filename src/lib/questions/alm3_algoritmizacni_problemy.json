@@ -1,0 +1,81 @@
+{
+  "topic": "ALM(3): Vybrané algoritmizační problémy",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaké jsou základní vlastnosti algoritmu?",
+      "answers": [
+        "Rychlost a paměťová náročnost",
+        "Konečnost (skončí po konečném počtu kroků), determinovanost (každý krok je přesně definován), hromadnost (použitelný pro více vstupů), vstupní data a výstupní data",
+        "Pouze konečnost a vstup"
+      ],
+      "correct": 1,
+      "explanation": "Správný algoritmus musí splňovat: konečnost (termination), determinovanost (každý krok jednoznačně definován), hromadnost (univerzálnost pro daný typ úloh), mít definovaný vstup a produkovat výstup. Dále je důležitá správnost (vydá správný výsledek) a efektivita."
+    },
+    {
+      "id": 2,
+      "question": "Jaká je časová složitost nejhoršího případu pro quicksort?",
+      "answers": ["O(n log n)", "O(n²)", "O(n)"],
+      "correct": 1,
+      "explanation": "Quicksort má v průměrném a nejlepším případě O(n log n), ale v nejhorším případě O(n²) – to nastane, když je pivot vždy nejmenší/největší prvek (např. již seřazené pole bez randomizace pivotu). Randomizovaný quicksort se tomuto vyhýbá."
+    },
+    {
+      "id": 3,
+      "question": "Co je to zásobník (stack) jako datová struktura?",
+      "answers": [
+        "Struktura umožňující přístup k libovolnému prvku",
+        "LIFO (Last In, First Out) struktura – prvky se vkládají a odebírají pouze z vrcholu; operace push (vložení) a pop (odebrání)",
+        "Fronta s prioritou"
+      ],
+      "correct": 1,
+      "explanation": "Zásobník je lineární datová struktura LIFO – poslední vložený prvek je první odebraný. Používá se např. pro správu volání funkcí (call stack), undo operace, vyhodnocování výrazů (postfix notace). Fronta (queue) je naproti tomu FIFO – první vložený je první odebraný."
+    },
+    {
+      "id": 4,
+      "question": "Jaký je rozdíl mezi polem a spojovým seznamem?",
+      "answers": [
+        "Žádný, jsou to totožné struktury",
+        "Pole má pevnou velikost, prvky jsou v paměti za sebou (rychlý náhodný přístup O(1), pomalé vkládání O(n)); spojový seznam má dynamickou velikost, prvky jsou v paměti rozptýlené a propojené ukazateli (pomalý vyhledávání O(n), efektivní vkládání/mazání O(1) na začátku)",
+        "Spojový seznam je vždy rychlejší než pole"
+      ],
+      "correct": 1,
+      "explanation": "Pole (array) ukládá prvky kontinuálně v paměti – přístup přes index v O(1), ale vkládání/mazání uvnitř v O(n) kvůli přesouvání. Spojový seznam ukládá prvky v uzlech s ukazateli – přístup v O(n), ale vkládání/mazání na známé pozici O(1)."
+    },
+    {
+      "id": 5,
+      "question": "Co je to fronta (queue) a kde se využívá?",
+      "answers": [
+        "Struktura, kde se prvky odebírají v opačném pořadí",
+        "FIFO (First In, First Out) struktura – první vložený prvek je první odebraný; používá se ve frontách tiskových úloh, BFS prohledávání grafu, bufferů a plánovačů úloh",
+        "Struktura bez praktického využití"
+      ],
+      "correct": 1,
+      "explanation": "Fronta je datová struktura FIFO – prvek, který byl vložen jako první, bude první odebraný (jako fronta v obchodě). Operace: enqueue (vložení na konec) a dequeue (odebrání ze začátku). Použití: BFS (prohledávání grafu do šířky), správa síťových paketů, plánování procesů."
+    },
+    {
+      "id": 6,
+      "question": "Který třídicí algoritmus má vždy časovou složitost O(n log n)?",
+      "answers": ["Bubble sort", "Merge sort", "Insertion sort"],
+      "correct": 1,
+      "explanation": "Merge sort má garantovanou složitost O(n log n) ve všech případech (nejlepším, průměrném i nejhorším). Funguje na principu rozděl a panuj (divide and conquer) – pole se rekurzivně půlí a následně slévá. Nevýhodou je potřeba dodatečné paměti O(n). Heapsort také garantuje O(n log n)."
+    },
+    {
+      "id": 7,
+      "question": "Který algoritmus se používá pro hledání nejkratší cesty v ohodnoceném grafu bez záporných hran?",
+      "answers": ["BFS (Breadth-First Search)", "Dijkstrův algoritmus", "DFS (Depth-First Search)"],
+      "correct": 1,
+      "explanation": "Dijkstrův algoritmus hledá nejkratší cestu z jednoho vrcholu do všech ostatních v orientovaném grafu s nezáporným ohodnocením hran. Používá prioritní frontu a greedy přístup. BFS hledá nejkratší cestu v neohodnoceném grafu. Pro záporné hrany se používá Bellman-Fordův algoritmus."
+    },
+    {
+      "id": 8,
+      "question": "Co je to binární strom a jaké má vlastnosti?",
+      "answers": [
+        "Strom, který má vždy právě dva uzly",
+        "Hierarchická datová struktura, kde každý uzel má maximálně dva potomky (levý a pravý); používá se v binárních vyhledávacích stromech (BST – levý < rodič < pravý), haldách, Huffmanově kódování",
+        "Strom bez kořene"
+      ],
+      "correct": 1,
+      "explanation": "Binární strom je stromová struktura, kde každý uzel má nejvýše dva potomky. Speciální varianty: BST (Binary Search Tree – uspořádaný pro rychlé vyhledávání), AVL a Red-Black stromy (vyvážené), haldy (heap – pro prioritní fronty). Operace vyhledávání v BST je O(log n) pro vyvážený strom."
+    }
+  ]
+}

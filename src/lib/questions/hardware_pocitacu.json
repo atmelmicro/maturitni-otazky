@@ -1,0 +1,93 @@
+{
+  "topic": "Hardware počítačů",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaké je základní schéma Von Neumannovy architektury?",
+      "answers": [
+        "Řadič, ALU, paměť, vstupní/výstupní zařízení a sběrnice",
+        "Oddělená paměť pro data a instrukce se dvěma nezávislými sběrnicemi",
+        "Procesor obsahuje pouze cache a jádra bez vyhrazené řadiče"
+      ],
+      "correct": 0,
+      "explanation": "Von Neumannova architektura se skládá z řadiče, ALU (aritmeticko-logické jednotky), paměti, vstupních/výstupních zařízení a sběrnice, která je propojuje. Data i instrukce jsou uloženy ve stejné paměti."
+    },
+    {
+      "id": 2,
+      "question": "Jaký je hlavní rozdíl mezi Von Neumannovou a Harvardskou architekturou?",
+      "answers": [
+        "Harvardská architektura nepoužívá řadič",
+        "Harvardská architektura má oddělenou paměť a sběrnice pro data a instrukce",
+        "Von Neumannova architektura je vždy rychlejší"
+      ],
+      "correct": 1,
+      "explanation": "Harvardská architektura fyzicky odděluje paměť pro data a pro instrukce, včetně samostatných sběrnic. To umožňuje současné čtení instrukce a přístup k datům, čímž se zvyšuje výkon. Von Neumannova architektura sdílí jednu paměť i sběrnici."
+    },
+    {
+      "id": 3,
+      "question": "K čemu slouží L1 cache v procesoru?",
+      "answers": [
+        "Je to nejpomalejší, ale největší paměť cache v procesoru",
+        "Slouží jako hlavní operační paměť počítače",
+        "Je to nejrychlejší a nejmenší cache umístěná přímo v jádře procesoru"
+      ],
+      "correct": 2,
+      "explanation": "L1 cache je nejmenší (typicky 32–128 KB), ale nejrychlejší vyrovnávací paměť integrovaná přímo v každém jádře procesoru. Slouží k okamžitému ukládání nejčastěji používaných dat a instrukcí s nejnižší latencí."
+    },
+    {
+      "id": 4,
+      "question": "Jaká byla role North Bridge a South Bridge v klasické architektuře základních desek?",
+      "answers": [
+        "North Bridge byl nahrazen South Bridge, který dnes zajišťuje veškerou komunikaci",
+        "North Bridge propojoval procesor s RAM a GPU, South Bridge obsluhoval pomalejší periferie (SATA, USB, PCI sloty)",
+        "Oba čipy sloužily pouze k napájení procesoru"
+      ],
+      "correct": 1,
+      "explanation": "North Bridge (severní můstek) zajišťoval vysokorychlostní komunikaci mezi procesorem, RAM a grafickou kartou. South Bridge (jižní můstek) obsluhoval pomalejší periferie jako disky, USB porty a zvuk. V moderních CPU je North Bridge integrován přímo do procesoru."
+    },
+    {
+      "id": 5,
+      "question": "Co znamená, že procesor podporuje Hyper-Threading nebo SMT?",
+      "answers": [
+        "Procesor fyzicky zdvojnásobuje počet jader",
+        "Jedno fyzické jádro se operačnímu systému jeví jako dvě logická jádra, umožňující souběžné zpracování dvou vláken",
+        "Automaticky přetaktuje procesor na vyšší frekvenci"
+      ],
+      "correct": 1,
+      "explanation": "SMT (Simultaneous Multi-Threading), komerčně nazývané Hyper-Threading u Intelu, umožňuje jednomu fyzickému jádru zpracovávat dvě vlákna současně. Operační systém vidí dvě logická jádra, což zlepšuje využití výpočetních jednotek jádra."
+    },
+    {
+      "id": 6,
+      "question": "Které klíčové parametry nejvíce ovlivňují výkon procesoru?",
+      "answers": [
+        "Pouze taktovací frekvence a velikost chladiče",
+        "Počet jader, velikost cache (L1/L2/L3), taktovací frekvence, architektura a podpora vláken",
+        "Výhradně kapacita pevného disku a rychlost RAM"
+      ],
+      "correct": 1,
+      "explanation": "Výkon procesoru je dán kombinací faktorů: počtem jader, velikostí a hierarchií cache pamětí (L1, L2, L3), taktovací frekvencí, architekturou (IPC – instructions per cycle), podporou více vláken na jádro (SMT/Hyper-Threading) a vyrobenou technologií."
+    },
+    {
+      "id": 7,
+      "question": "Při návrhu počítačové sestavy je zásadní:",
+      "answers": [
+        "Koupit vždy ty nejdražší komponenty pro maximální výkon",
+        "Zajistit kompatibilitu socketu procesoru se základní deskou, dostatečný výkon zdroje a kompatibilitu RAM se základní deskou",
+        "Zaměřit se pouze na výkon grafické karty, ostatní komponenty nejsou podstatné"
+      ],
+      "correct": 1,
+      "explanation": "Při sestavování PC je kritická vzájemná kompatibilita: socket procesoru musí odpovídat patici na základní desce, typ a frekvence RAM musí být deskou podporovány, zdroj musí mít dostatečný výkon pro všechny komponenty. Dále je důležitá kompatibilita skříně s formátem desky."
+    },
+    {
+      "id": 8,
+      "question": "Co zahrnuje postup oživení nově sestaveného počítače?",
+      "answers": [
+        "Pouhé zapojení napájecího kabelu a stisknutí tlačítka",
+        "Kontrola fyzického zapojení všech komponent, vstup do BIOS/UEFI, nastavení bootovacího zařízení, instalace OS a ovladačů",
+        "Nejprve instalace operačního systému a poté fyzické sestavení počítače"
+      ],
+      "correct": 1,
+      "explanation": "Oživení PC zahrnuje: kontrolu správného zapojení všech kabelů a komponent, první spuštění do BIOS/UEFI (kontrola detekce CPU, RAM, disků), nastavení bootovacího pořadí, instalaci operačního systému a následně ovladačů pro všechny komponenty."
+    }
+  ]
+}

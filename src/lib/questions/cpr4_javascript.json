@@ -1,0 +1,93 @@
+{
+  "topic": "CPR(4): JavaScript",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaký je základní rozdíl mezi dynamickým a statickým webem?",
+      "answers": [
+        "Statický web používá více obrázků",
+        "Statický web zobrazuje předem připravený obsah (stejný pro všechny); dynamický web generuje obsah na základě interakce uživatele, databáze nebo API – mění se bez nutnosti znovunačtení celé stránky",
+        "Dynamický web je vždy pomalejší"
+      ],
+      "correct": 1,
+      "explanation": "Statický web: HTML soubory na serveru, obsah se nemění. Dynamický web: obsah generován serverem (PHP, Node.js) nebo na klientovi (JavaScript) podle uživatele. SPA (Single Page Application) dynamicky mění obsah bez reloadu celé stránky pomocí AJAX/Fetch."
+    },
+    {
+      "id": 2,
+      "question": "Jak se liší JavaScript od jiných programovacích jazyků?",
+      "answers": [
+        "JavaScript je vždy pomalejší",
+        "JavaScript je interpretovaný, dynamicky typovaný (typ proměnné se může měnit), běží primárně v prohlížeči, je řízený událostmi (event-driven), má prototypovou dědičnost (ne třídní jako Java/C++) a podporuje funkcionální programování",
+        "JavaScript nemá proměnné"
+      ],
+      "correct": 1,
+      "explanation": "JavaScript má unikátní vlastnosti: dynamické typování (let x = 5; x = 'hello';), prototypovou dědičnost (objekty dědí od jiných objektů), asynchronní model (Promise, async/await), first-class funkce (funkce lze předávat jako parametry). Běží single-threaded s event loopem."
+    },
+    {
+      "id": 3,
+      "question": "Co je to DOM a jak s ním JavaScript pracuje?",
+      "answers": [
+        "DOM je databáze na serveru",
+        "DOM (Document Object Model) je stromová reprezentace HTML stránky v paměti prohlížeče; JavaScript přes DOM API (document.getElementById, querySelector, createElement, innerHTML) čte a mění obsah, strukturu a styl stránky",
+        "DOM je framework pro správu souborů"
+      ],
+      "correct": 1,
+      "explanation": "DOM je objektový model dokumentu – prohlížeč parsuje HTML do stromu uzlů. JavaScript s ním manipuluje: vyhledává prvky (querySelector, getElementById), mění obsah (innerText, innerHTML), přidává/odebírá prvky (appendChild, removeChild) a mění atributy a CSS."
+    },
+    {
+      "id": 4,
+      "question": "Jak lze v JavaScriptu měnit CSS styly?",
+      "answers": [
+        "JavaScript nemůže měnit CSS",
+        "Přes vlastnost element.style (element.style.color = 'red'), přidáním/odebráním CSS tříd (element.classList.add/remove/toggle), nebo úpravou CSS proměnných přes style.setProperty",
+        "Pouze přepisováním celého CSS souboru"
+      ],
+      "correct": 1,
+      "explanation": "JavaScript umí měnit vzhled stránek: 1) inline styly přes element.style.backgroundColor = 'blue', 2) manipulaci s třídami přes classList (add, remove, toggle, contains), 3) CSS custom properties (element.style.setProperty('--color', 'red')). Nejsilnější je kombinace s classList pro přepínání předdefinovaných stylů."
+    },
+    {
+      "id": 5,
+      "question": "Co jsou to události (events) v JavaScriptu?",
+      "answers": [
+        "Automatické spouštění funkcí v intervalech",
+        "Reakce na interakci uživatele nebo prohlížeče – click, submit, keydown, mouseover, DOMContentLoaded apod.; pomocí addEventListener se na ně vážou obslužné funkce (handlery)",
+        "Chyby v kódu"
+      ],
+      "correct": 1,
+      "explanation": "Události umožňují reagovat na akce: kliknutí (click), odeslání formuláře (submit), stisk klávesy (keydown/keyup), pohyb myši (mousemove), načtení stránky (DOMContentLoaded/load). Handler se registruje přes addEventListener('click', funkce). Event-driven programování je jádrem JS."
+    },
+    {
+      "id": 6,
+      "question": "Jak funguje Fetch API?",
+      "answers": [
+        "Stahuje soubory z lokálního disku",
+        "Moderní rozhraní pro asynchronní HTTP požadavky z prohlížeče – vrací Promise, podporuje GET, POST a další metody, pracuje s JSON daty; nahrazuje starší XMLHttpRequest",
+        "Fetch je framework pro správu souborů"
+      ],
+      "correct": 1,
+      "explanation": "Fetch API umožňuje asynchronně komunikovat se serverem: fetch('/api/data').then(res => res.json()).then(data => ...) nebo s async/await. Vrací Response objekt. Podporuje různé HTTP metody, hlavičky a pracuje s Promises. Oproti XMLHttpRequest má čistší syntaxi."
+    },
+    {
+      "id": 7,
+      "question": "K čemu slouží setTimeout a setInterval?",
+      "answers": [
+        "K synchronnímu blokování běhu programu",
+        "setTimeout spustí funkci jednou po uplynutí zadané doby (ms); setInterval spouští funkci opakovaně v intervalu; oba jsou asynchronní a neblokují hlavní vlákno",
+        "K nastavení velikosti HTML prvků"
+      ],
+      "correct": 1,
+      "explanation": "setTimeout(callback, delay) vykoná funkci po uplynutí delay milisekund. setInterval(callback, interval) opakovaně volá funkci každých interval ms. Oba vrací ID, které lze použít k zrušení (clearTimeout, clearInterval). Běží asynchronně – hlavní vlákno pokračuje bez čekání."
+    },
+    {
+      "id": 8,
+      "question": "Které jsou známé JavaScript frameworky a k čemu slouží?",
+      "answers": [
+        "JavaScript frameworky neexistují",
+        "React (UI knihovna od Meta), Vue.js (progresivní framework), Angular (plný framework od Google), Svelte (kompilátorový přístup); slouží k efektivní tvorbě dynamických webových aplikací s komponentovou architekturou a reaktivním UI",
+        "Pouze jQuery"
+      ],
+      "correct": 1,
+      "explanation": "Moderní JS frameworky/knihovny: React (komponentový model, virtuální DOM), Vue.js (jednoduchý, progresivní), Angular (komplexní MVC framework), Svelte (build-time kompilace), Next.js/Nuxt (SSR). Všechny řeší tvorbu komplexních UI pomocí komponent, reaktivity, routování a state managementu."
+    }
+  ]
+}

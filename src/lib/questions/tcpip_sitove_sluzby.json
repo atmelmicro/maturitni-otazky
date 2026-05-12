@@ -1,0 +1,81 @@
+{
+  "topic": "TCP/IP, síťové služby",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaký je hlavní rozdíl mezi modelem ISO/OSI a architekturou TCP/IP?",
+      "answers": [
+        "ISO/OSI má 4 vrstvy, TCP/IP má 7 vrstev",
+        "ISO/OSI je teoretický model se 7 vrstvami, TCP/IP je praktická architektura se 4 vrstvami, kde relační, prezentační a aplikační vrstva jsou sloučeny do jedné aplikační vrstvy",
+        "Mezi modely není žádný rozdíl"
+      ],
+      "correct": 1,
+      "explanation": "ISO/OSI je teoretický referenční model se 7 vrstvami pro vzdělávací a standardizační účely. TCP/IP je reálně používaná architektura se 4 vrstvami: vrstva síťového rozhraní, internetová (síťová), transportní a aplikační. Aplikační vrstva TCP/IP zahrnuje funkce relační, prezentační i aplikační vrstvy ISO/OSI."
+    },
+    {
+      "id": 2,
+      "question": "Jak se nazývá datová jednotka (PDU) na transportní vrstvě?",
+      "answers": ["Rámec (Frame)", "Paket (Packet)", "Segment (TCP) / Datagram (UDP)"],
+      "correct": 2,
+      "explanation": "Každá vrstva používá vlastní PDU (Protocol Data Unit): fyzická – bity, linková – rámec (frame), síťová – paket, transportní – segment (TCP) nebo datagram (UDP). Zapouzdřením se PDU vyšší vrstvy stává datovou částí PDU nižší vrstvy."
+    },
+    {
+      "id": 3,
+      "question": "Které protokoly patří do aplikační vrstvy TCP/IP?",
+      "answers": ["IP a ICMP", "TCP a UDP", "HTTP, DNS, SMTP, FTP"],
+      "correct": 2,
+      "explanation": "Aplikační vrstva obsahuje protokoly, které přímo používají aplikace: HTTP/HTTPS (web), DNS (překlad jmen na IP), SMTP (odesílání e-mailů), FTP (přenos souborů), DHCP (přidělování IP adres), SSH (vzdálený přístup) a mnoho dalších."
+    },
+    {
+      "id": 4,
+      "question": "Jaká je délka IPv4 adresy a kolik adres teoreticky nabízí?",
+      "answers": [
+        "128 bitů, 2^128 adres",
+        "32 bitů, přibližně 4.3 miliardy adres (2^32)",
+        "64 bitů, 2^64 adres"
+      ],
+      "correct": 1,
+      "explanation": "IPv4 adresa má délku 32 bitů, zapisuje se jako 4 oktety (např. 192.168.1.1). Teoreticky nabízí 2^32 = 4 294 967 296 adres. Kvůli nedostatku adres byl vyvinut IPv6 s délkou 128 bitů."
+    },
+    {
+      "id": 5,
+      "question": "K čemu slouží maska podsítě (subnet mask)?",
+      "answers": [
+        "Pouze k šifrování IP provozu",
+        "Rozděluje IP adresu na část síťovou a část hostovou, určuje, která část adresy identifikuje síť a která konkrétní zařízení",
+        "Určuje rychlost síťového připojení"
+      ],
+      "correct": 1,
+      "explanation": "Maska podsítě (např. 255.255.255.0) určuje, kolik bitů IP adresy patří síťové části a kolik hostové. Při logickém AND s IP adresou vznikne adresa sítě. CIDR notace (např. /24) udává počet bitů masky. Zařízení ve stejné podsíti komunikují přímo, do jiných podsítí přes router."
+    },
+    {
+      "id": 6,
+      "question": "Jaká je minimální délka hlavičky IPv4?",
+      "answers": ["20 bajtů (bez voleb)", "40 bajtů", "10 bajtů"],
+      "correct": 0,
+      "explanation": "Minimální délka IPv4 hlavičky je 20 bajtů (5 × 32-bitových slov) bez volitelných položek. S volitelnými položkami může být delší, maximálně 60 bajtů. IPv6 má pevnou délku hlavičky 40 bajtů, což zjednodušuje zpracování."
+    },
+    {
+      "id": 7,
+      "question": "Jaká je struktura IPv6 adresy?",
+      "answers": [
+        "4 oktety oddělené tečkami, např. 192.168.1.1",
+        "128 bitů zapsaných jako 8 skupin po 4 hexadecimálních číslicích oddělených dvojtečkami, např. 2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+        "6 oktetů oddělených dvojtečkami"
+      ],
+      "correct": 1,
+      "explanation": "IPv6 adresa má 128 bitů a zapisuje se hexadecimálně jako 8 skupin po 16 bitech oddělených dvojtečkami. Nuly lze zkracovat (::). Prvních 64 bitů typicky tvoří síťový prefix, zbylých 64 bitů identifikátor rozhraní. Oproti IPv4 nabízí obrovský adresní prostor."
+    },
+    {
+      "id": 8,
+      "question": "Jaký je rozdíl mezi transportní vrstvou a síťovou vrstvou z pohledu adresace?",
+      "answers": [
+        "Obě vrstvy používají stejnou adresaci",
+        "Síťová vrstva používá IP adresy pro identifikaci zařízení v síti, transportní vrstva používá porty pro identifikaci konkrétní aplikace/služby na zařízení",
+        "Transportní vrstva nepoužívá žádnou adresaci"
+      ],
+      "correct": 1,
+      "explanation": "Síťová vrstva (L3) adresuje koncová zařízení pomocí IP adres – identifikuje „kam“ data putují. Transportní vrstva (L4) používá čísla portů (0–65535) k identifikaci konkrétní služby nebo aplikace na daném zařízení. Kombinace IP:port (např. 192.168.1.1:80) jednoznačně identifikuje konkrétní aplikaci."
+    }
+  ]
+}

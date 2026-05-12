@@ -1,0 +1,93 @@
+{
+  "topic": "Návrh jednoduché sítě",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co je to strukturovaná kabeláž?",
+      "answers": [
+        "Jakékoliv kabely náhodně propojené mezi zařízeními",
+        "Standardizovaný systém kabeláže v budově s hierarchickou strukturou – páteřní rozvody, horizontální rozvody, pracovní oblast a telekomunikační místnosti",
+        "Pouze venkovní optické kabely"
+      ],
+      "correct": 1,
+      "explanation": "Strukturovaná kabeláž je standardizovaný systém podle norem (např. EN 50173, ISO/IEC 11801). Skládá se z páteřních rozvodů (mezi budovami/patry), horizontálních rozvodů (od rozvaděče k zásuvce) a pracovních oblastí. Zajišťuje univerzálnost, spolehlivost a snadnou údržbu."
+    },
+    {
+      "id": 2,
+      "question": "Jak lze připojit LAN síť do Internetu?",
+      "answers": [
+        "Pouze přes Wi-Fi hotspot",
+        "Pomocí routeru/gateway s WAN připojením (ADSL, VDSL, optika, kabelový modem, mobilní připojení) a službou ISP",
+        "LAN síť nelze připojit k Internetu"
+      ],
+      "correct": 1,
+      "explanation": "LAN se k Internetu připojuje přes router/gateway, který má WAN rozhraní. Možnosti zahrnují: xDSL (telefonní linka), optické připojení (FTTH/FTTB), kabelový modem (CATV), mobilní připojení (LTE/5G) nebo satelit. Router zajišťuje NAT, firewall a směrování mezi LAN a Internetem."
+    },
+    {
+      "id": 3,
+      "question": "Co je to VLAN (Virtual LAN)?",
+      "answers": [
+        "Fyzicky oddělená počítačová síť",
+        "Logické rozdělení jednoho fyzického switche do více nezávislých broadcast domén – zařízení v různých VLAN spolu nemohou komunikovat bez routeru",
+        "Virtuální privátní síť (VPN)"
+      ],
+      "correct": 1,
+      "explanation": "VLAN umožňuje logicky rozdělit jeden fyzický switch na více samostatných sítí (broadcast domén). Zařízení ve VLAN 10 nevidí zařízení ve VLAN 20, i když jsou připojena ke stejnému switchi. Komunikace mezi VLAN vyžaduje router nebo L3 switch. Zvyšuje bezpečnost a snižuje broadcast provoz."
+    },
+    {
+      "id": 4,
+      "question": "Co je metoda VLSM a k čemu slouží?",
+      "answers": [
+        "Metoda šifrování dat v síti",
+        "Variable Length Subnet Mask – metoda podsíťování IPv4 sítí s proměnlivou délkou masky, umožňující efektivnější využití IP adresního prostoru vytvářením podsítí různých velikostí",
+        "Způsob přidělování MAC adres"
+      ],
+      "correct": 1,
+      "explanation": "VLSM (Variable Length Subnet Mask) umožňuje v rámci jedné sítě používat různě velké masky podsítí. Např. síť 192.168.1.0/24 lze rozdělit na podsítě /26 (64 adres), /27 (32 adres) a /28 (16 adres) dle potřeby, na rozdíl od FLSM (Fixed Length) se stejně velkými podsítěmi."
+    },
+    {
+      "id": 5,
+      "question": "K čemu slouží Link-local adresy v IPv6?",
+      "answers": [
+        "Pro komunikaci s Internetem",
+        "Pro automatickou komunikaci mezi zařízeními v rámci jednoho síťového segmentu (linky), začínají fe80::/10 a jsou automaticky generovány",
+        "Pro identifikaci webových serverů"
+      ],
+      "correct": 1,
+      "explanation": "Link-local adresy (fe80::/10) jsou automaticky přiřazeny každému IPv6 rozhraní. Slouží pro komunikaci v rámci jedné linky (L2 segmentu), např. pro objevování sousedních zařízení (NDP), autokonfiguraci a směrovací protokoly. Nejsou směrovány mimo lokální segment."
+    },
+    {
+      "id": 6,
+      "question": "Co je Global Unicast adresa v IPv6?",
+      "answers": [
+        "Adresa platná pouze v rámci jednoho počítače (localhost)",
+        "Veřejně směrovatelná IPv6 adresa (2000::/3), ekvivalent veřejné IPv4 adresy, používaná pro komunikaci v celém Internetu",
+        "Adresa pro multicast"
+      ],
+      "correct": 1,
+      "explanation": "Global Unicast adresy (GUA) začínají prefixem 2000::/3 a jsou jedinečné v celém Internetu. Skládají se z globálního směrovacího prefixu (48 bitů), ID podsítě (16 bitů) a identifikátoru rozhraní (64 bitů). Jsou ekvivalentem veřejných IPv4 adres."
+    },
+    {
+      "id": 7,
+      "question": "Jak probíhá komunikace DHCPv4 mezi klientem a serverem?",
+      "answers": [
+        "Server automaticky přiřadí IP bez jakékoliv komunikace",
+        "Pomocí DORA procesu: Discover (klient hledá server), Offer (server nabízí IP), Request (klient žádá o nabídnutou IP), Acknowledge (server potvrzuje přidělení)",
+        "Klient si sám vygeneruje IP adresu"
+      ],
+      "correct": 1,
+      "explanation": "DHCPv4 komunikace probíhá ve 4 krocích (DORA): 1) Discover – klient broadcastem hledá DHCP server, 2) Offer – server nabídne IP adresu, 3) Request – klient formálně požádá o nabídnutou IP, 4) Acknowledge – server potvrdí přidělení. Klient získá IP, masku, gateway a DNS servery."
+    },
+    {
+      "id": 8,
+      "question": "Jaké jsou způsoby automatické konfigurace IPv6 adresy?",
+      "answers": [
+        "Pouze ručním nastavením",
+        "SLAAC (Stateless Address Autoconfiguration) – zařízení si samo vygeneruje adresu; a DHCPv6 – server přidělí adresu klientovi; možná je i jejich kombinace",
+        "IPv6 nepodporuje automatickou konfiguraci"
+      ],
+      "correct": 1,
+      "explanation": "SLAAC umožňuje zařízení automaticky získat IPv6 adresu bez DHCP serveru – zařízení si vytvoří identifikátor rozhraní (např. z MAC adresy) a zkombinuje ho s prefixem získaným od routeru (Router Advertisement). DHCPv6 funguje podobně jako DHCPv4 – server spravuje a přiděluje adresy."
+    }
+  ]
+}

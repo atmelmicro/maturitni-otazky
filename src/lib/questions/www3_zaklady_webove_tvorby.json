@@ -1,0 +1,93 @@
+{
+  "topic": "WWW(3): Základy webové tvorby",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jak probíhá komunikace mezi webovým prohlížečem a serverem?",
+      "answers": [
+        "Prohlížeč posílá data přes FTP protokol",
+        "Prohlížeč pošle HTTP požadavek (request), server zpracuje požadavek a vrátí HTTP odpověď (response) obsahující HTML, CSS, JS a další zdroje",
+        "Server sám naváže spojení s prohlížečem"
+      ],
+      "correct": 1,
+      "explanation": "Komunikace probíhá modelem požadavek-odpověď: klient (prohlížeč) odešle HTTP požadavek na server (GET, POST aj.). Server požadavek zpracuje (např. vygeneruje HTML, načte data z databáze) a vrátí HTTP odpověď se stavovým kódem (200 OK, 404 Not Found) a tělem (HTML stránka)."
+    },
+    {
+      "id": 2,
+      "question": "Co jsou sémantické HTML prvky a k čemu slouží?",
+      "answers": [
+        "Prvky, které jen vzhledově zvýrazňují text",
+        "Prvky s jasným významem popisujícím strukturu stránky – <header>, <nav>, <main>, <article>, <section>, <footer>; zlepšují SEO, přístupnost a čitelnost kódu",
+        "Zastaralé prvky, které se již nepoužívají"
+      ],
+      "correct": 1,
+      "explanation": "Sémantické prvky nesou význam – <header> je hlavička, <nav> navigace, <main> hlavní obsah, <article> samostatný článek, <section> sekce, <footer> patička. Na rozdíl od <div> vyhledávačům a čtečkám obrazovky říkají, co daná část stránky představuje."
+    },
+    {
+      "id": 3,
+      "question": "K čemu slouží HTML formuláře?",
+      "answers": [
+        "Pouze k vyhledávání na stránce",
+        "Umožňují uživateli odesílat data na server – obsahují vstupní prvky (input, textarea, select), tlačítka pro odeslání a definici metody (GET/POST) a cílové URL (action)",
+        "Formátování textu na stránce"
+      ],
+      "correct": 1,
+      "explanation": "Formuláře (<form>) jsou základním mechanismem pro interakci s uživatelem. Obsahují vstupní pole (<input> s typy text, email, password, checkbox, radio), <textarea>, <select>, a submit tlačítko. Atribut method určuje GET nebo POST, action cílovou URL pro zpracování dat."
+    },
+    {
+      "id": 4,
+      "question": "Co jsou CSS selektory a jaké typy známe?",
+      "answers": [
+        "Funkce pro výpočet hodnot",
+        "Pravidla pro výběr HTML prvků, na které se aplikují styly – element selektor (p), třída (.class), ID (#id), atributový ([type='text']), pseudotřídy (:hover, :first-child), kombinátory (potomek, dítě, sourozenec)",
+        "Nástroje pro minifikaci CSS"
+      ],
+      "correct": 1,
+      "explanation": "CSS selektory určují, na které HTML prvky se styly aplikují. Základní: element (p), třída (.nazev), ID (#nazev). Rozšířené: atributové [attr='val'], pseudotřídy (:hover, :nth-child(2)), pseudoelementy (::before, ::after). Kombinátory: potomek (mezera), přímý potomek (>), sourozenec (+~)."
+    },
+    {
+      "id": 5,
+      "question": "K čemu slouží CSS Flexbox a Grid?",
+      "answers": [
+        "K vytváření animací a přechodů",
+        "Flexbox je jednorozměrný layout (řádkový/sloupcový) pro zarovnání a distribuci prostoru; Grid je dvourozměrný layout pro vytváření komplexních mřížek s řádky i sloupci současně",
+        "K barevným přechodům na pozadí"
+      ],
+      "correct": 1,
+      "explanation": "Flexbox (display: flex) je ideální pro jednorozměrné rozložení – řádky NEBO sloupce, zarovnání, mezery a řazení prvků. Grid (display: grid) je pro dvourozměrné rozložení – definujeme řádky I sloupce současně. Grid je výkonnější pro komplexní layouty celé stránky."
+    },
+    {
+      "id": 6,
+      "question": "Co znamená responzivní webový design?",
+      "answers": [
+        "Design, který rychle bliká",
+        "Design přizpůsobující se různým velikostem obrazovek (mobil, tablet, desktop) pomocí media queries, relativních jednotek (%, em, rem, vw) a flexibilních layoutů",
+        "Design používající pouze obrázky"
+      ],
+      "correct": 1,
+      "explanation": "Responzivní design se pomocí CSS media queries (@media screen and (max-width: 768px)) přizpůsobuje šířce zařízení. Místo pevných pixelů používá relativní jednotky (%, vw, rem), flexibilní obrázky (max-width: 100%) a CSS layouty (Flexbox, Grid). Cílem je optimální zobrazení na všech zařízeních."
+    },
+    {
+      "id": 7,
+      "question": "Co jsou to bezvýznamové (non-semantic) HTML prvky a k čemu se používají?",
+      "answers": [
+        "Prvky, které prohlížeč nevykresluje",
+        "<div> (blokový) a <span> (řádkový) – nenesou žádný sémantický význam a slouží jako kontejnery pro CSS stylování nebo JavaScript manipulaci tam, kde nemá smysl použít sémantický prvek",
+        "Zakázané HTML prvky"
+      ],
+      "correct": 1,
+      "explanation": "<div> a <span> jsou neutrální kontejnery bez sémantického významu. <div> je blokový prvek používaný pro seskupování a layout, <span> je řádkový prvek pro zvýraznění části textu. Na rozdíl od sémantických prvků neříkají nic o obsahu, slouží čistě pro účely stylování a skriptování."
+    },
+    {
+      "id": 8,
+      "question": "Co je to framework pro statický web?",
+      "answers": [
+        "Serverový framework jako Laravel nebo Django",
+        "Nástroj generující statické HTML soubory ze šablon a dat (např. v době build) – umožňuje používat komponenty a layouty, ale výsledkem jsou čisté HTML/CSS/JS soubory bez serverového běhu",
+        "Databázový framework"
+      ],
+      "correct": 1,
+      "explanation": "Statický site generátor (SSG) jako Astro, Hugo, 11ty, Jekyll nebo SvelteKit v adapter-static režimu generuje HTML stránky při buildu, nikoliv za běhu na serveru (jako SSR). Výsledkem je rychlý, bezpečný web bez databáze na serveru. Vhodné pro blogy, dokumentace a prezentační weby."
+    }
+  ]
+}

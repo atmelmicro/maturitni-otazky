@@ -1,0 +1,81 @@
+{
+  "topic": "Základní správa OS Linux",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Jaký je význam souboru /etc/passwd v Linuxu?",
+      "answers": [
+        "Obsahuje hesla všech uživatelů v plaintextu",
+        "Obsahuje informace o uživatelských účtech – jméno, UID, GID, domovský adresář, shell; hesla jsou dnes uložena odděleně v /etc/shadow",
+        "Jedná se o konfigurační soubor síťového rozhraní"
+      ],
+      "correct": 1,
+      "explanation": "/etc/passwd obsahuje základní informace o účtech: username:x:UID:GID:GECOS:home:shell. Místo hesla je dnes znak 'x', protože hashovaná hesla jsou z bezpečnostních důvodů uložena v /etc/shadow, který je čitelný pouze pro roota."
+    },
+    {
+      "id": 2,
+      "question": "K čemu slouží soubor /etc/shadow?",
+      "answers": [
+        "Uchovává hesla v plaintextu pro zálohování",
+        "Obsahuje hashovaná hesla uživatelů a informace o expiraci hesel (poslední změna, minimální/maximální doba platnosti, varování); soubor je čitelný pouze pro roota",
+        "Zobrazuje stínovou kopii všech souborů v systému"
+      ],
+      "correct": 1,
+      "explanation": "/etc/shadow uchovává zahashovaná hesla (nikdy v plaintextu) a politiku hesel: den poslední změny, minimální dny do změny, maximální platnost, dny varování před expirací, a dobu po expiraci před deaktivací účtu. Přístup má pouze root."
+    },
+    {
+      "id": 3,
+      "question": "Co znamenají oprávnění rwx v Linuxu?",
+      "answers": [
+        "Rewrite, Write, Execute – oprávnění pro zápis",
+        "Read (čtení), Write (zápis), Execute (spuštění) – základní oprávnění pro vlastníka, skupinu a ostatní",
+        "Remove, Write, Export – operace se soubory"
+      ],
+      "correct": 1,
+      "explanation": "Linux používá tři základní oprávnění: r (read/čtení – 4), w (write/zápis – 2), x (execute/spuštění – 1). Aplikují se na tři úrovně: owner (vlastník), group (skupina), others (ostatní). Např. rwxr-xr-- (754) znamená plná práva pro vlastníka, čtení a spuštění pro skupinu, pouze čtení pro ostatní."
+    },
+    {
+      "id": 4,
+      "question": "Jaký příkaz se používá pro přidání nového uživatele v Linuxu?",
+      "answers": ["adduser nebo useradd", "newuser", "createuser"],
+      "correct": 0,
+      "explanation": "useradd je základní příkaz pro přidání uživatele. adduser je interaktivnější varianta (Debian/Ubuntu), která provede uživatele procesem krok za krokem. Při vytvoření uživatele se standardně vytvoří domovský adresář (/home/username) a nastaví se výchozí shell."
+    },
+    {
+      "id": 5,
+      "question": "Jaké parametry je možné nastavit při vytváření nového uživatele?",
+      "answers": [
+        "Pouze uživatelské jméno",
+        "Uživatelské jméno, UID, primární skupinu (-g), doplňkové skupiny (-G), domovský adresář (-d), shell (-s), komentář (-c), datum expirace účtu (-e) a další",
+        "Pouze heslo"
+      ],
+      "correct": 1,
+      "explanation": "useradd nabízí mnoho parametrů: -u UID, -g primární skupina, -G doplňkové skupiny, -d domovský adresář, -s shell, -c komentář (GECOS), -e datum expirace, -m vytvoření domovského adresáře. Výchozí hodnoty se berou z /etc/default/useradd a /etc/login.defs."
+    },
+    {
+      "id": 6,
+      "question": "Které příkazy se používají pro správu skupin v Linuxu?",
+      "answers": ["mkfs a fdisk", "groupadd, groupmod, groupdel, usermod -G", "chown a chmod"],
+      "correct": 1,
+      "explanation": "Pro správu skupin slouží: groupadd (vytvoření skupiny), groupmod (úprava – např. změna názvu nebo GID), groupdel (smazání skupiny). Pro přidání/odebrání uživatele ze skupiny se používá usermod -aG (append to group) nebo gpasswd."
+    },
+    {
+      "id": 7,
+      "question": "Jak změnit oprávnění souboru v Linuxu?",
+      "answers": ["rm -rf file", "chmod 755 file", "mv file newfile"],
+      "correct": 1,
+      "explanation": "chmod (change mode) mění oprávnění. Lze použít symbolický zápis (chmod u+x file – přidej execute pro vlastníka) nebo oktálový zápis (chmod 755 file – rwx pro vlastníka, r-x pro skupinu a ostatní). Oktálové hodnoty: 4=read, 2=write, 1=execute."
+    },
+    {
+      "id": 8,
+      "question": "Jaké jsou základní principy tvorby shell skriptů v Linuxu?",
+      "answers": [
+        "Skripty se píší výhradně v jazyce C",
+        "Soubor začíná shebangem (#!/bin/bash), obsahuje sekvenci příkazů, podporuje proměnné ($var), podmínky (if/then/else), cykly (for/while), funkce, přesměrování vstupu/výstupu (> < |) a návratové kódy ($?)",
+        "Shell skripty nemohou používat proměnné"
+      ],
+      "correct": 1,
+      "explanation": "Shell skript začíná shebangem (#!/bin/bash nebo #!/bin/sh), který určuje interpret. Obsahuje příkazy, práci s proměnnými ($var, $1, $@), konstrukce if/fi, for/do/done, while/do/done, case/esac. Podporuje přesměrování (>, >>, <, 2>), roury (|) a návratové kódy. Soubor musí mít execute oprávnění."
+    }
+  ]
+}

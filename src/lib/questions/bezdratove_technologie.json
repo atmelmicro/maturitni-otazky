@@ -1,0 +1,85 @@
+{
+  "topic": "Bezdrátové technologie",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Která skupina bezdrátových technologií zahrnuje standard 802.11 (Wi-Fi)?",
+      "answers": [
+        "WPAN (Wireless Personal Area Network)",
+        "WLAN (Wireless Local Area Network)",
+        "WWAN (Wireless Wide Area Network)"
+      ],
+      "correct": 1,
+      "explanation": "Standard 802.11 (Wi-Fi) patří do skupiny WLAN – bezdrátové lokální sítě s dosahem desítek až stovek metrů. WPAN (Bluetooth, ZigBee) má dosah do 10 metrů, WMAN (WiMAX) pokrývá městské oblasti a WWAN (3G/4G/5G) mobilní sítě."
+    },
+    {
+      "id": 2,
+      "question": "Jaké frekvenční pásmo používá standard 802.11b?",
+      "answers": ["5 GHz", "2.4 GHz", "60 GHz"],
+      "correct": 1,
+      "explanation": "802.11b pracuje v nelicencovaném pásmu 2.4 GHz a nabízí maximální rychlost 11 Mbps. Využívá modulaci DSSS. Standard 802.11a jako první použil pásmo 5 GHz (54 Mbps), moderní 802.11n a 802.11ac/ax využívají obě pásma."
+    },
+    {
+      "id": 3,
+      "question": "Jakou maximální teoretickou rychlost nabízí standard 802.11ac?",
+      "answers": ["54 Mbps", "600 Mbps", "Až 6.9 Gbps (s 8 streamy a 160 MHz kanály)"],
+      "correct": 2,
+      "explanation": "802.11ac (Wi-Fi 5) pracuje pouze v pásmu 5 GHz a teoreticky dosahuje až 6.9 Gbps při použití 8 MIMO streamů a 160 MHz širokých kanálů s 256-QAM modulací. Běžné implementace nabízejí 1.3–1.7 Gbps."
+    },
+    {
+      "id": 4,
+      "question": "Jaké položky obsahuje rámec protokolu 802.11?",
+      "answers": [
+        "Pouze zdrojovou a cílovou MAC adresu",
+        "Frame Control, Duration, Address 1–4 (MAC adresy), Sequence Control, tělo rámce a FCS (kontrolní součet)",
+        "Pouze IP adresy a data"
+      ],
+      "correct": 1,
+      "explanation": "802.11 rámec obsahuje: Frame Control (typ rámce), Duration/ID, až 4 MAC adresy (zdroj, cíl, vysílač, přijímač – nutné pro komunikaci přes AP), Sequence Control (pořadové číslo), tělo rámce (payload), a FCS pro kontrolu integrity."
+    },
+    {
+      "id": 5,
+      "question": "Jaký je rozdíl mezi autonomními AP a Controller-based AP?",
+      "answers": [
+        "Není žádný rozdíl, jde o synonyma",
+        "Autonomní AP funguje samostatně s vlastní konfigurací; Controller-based AP je řízen centrálním WLAN kontrolerem, který spravuje konfiguraci, bezpečnost a roaming pro všechny AP v síti",
+        "Controller-based AP funguje jen bez napájení"
+      ],
+      "correct": 1,
+      "explanation": "Autonomní AP (standalone) má vlastní konfiguraci a OS, vhodné pro malé sítě. Controller-based AP (lightweight) vyžaduje WLAN kontroler, který centrálně spravuje konfiguraci, aktualizace, autentizaci a roaming. Vhodné pro velké podnikové sítě s mnoha AP."
+    },
+    {
+      "id": 6,
+      "question": "Jaký je význam přenosových kanálů ve Wi-Fi?",
+      "answers": [
+        "Kanály nemají na výkon Wi-Fi žádný vliv",
+        "Různé kanály umožňují provozovat více Wi-Fi sítí v dosahu bez vzájemného rušení; správná volba nepřekrývajících se kanálů (např. 1, 6, 11 v 2.4 GHz) je klíčová pro výkon",
+        "Čím vyšší číslo kanálu, tím rychlejší připojení"
+      ],
+      "correct": 1,
+      "explanation": "V pásmu 2.4 GHz je 13 kanálů, ale jen 3 se nepřekrývají (1, 6, 11). V 5 GHz je kanálů mnohem více a prakticky se nepřekrývají. Správné rozložení kanálů mezi sousedící AP minimalizuje interference a zvyšuje propustnost sítě."
+    },
+    {
+      "id": 7,
+      "question": "Jaký je princip fungování CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance)?",
+      "answers": [
+        "Zařízení vysílá data ihned po připojení",
+        "Zařízení před vysíláním nejprve poslouchá, zda je kanál volný; pokud ano, vyšle RTS (Request to Send), čeká na CTS (Clear to Send) a teprve poté vysílá data – tím předchází kolizím",
+        "Zařízení si náhodně vybírá čas pro vysílání"
+      ],
+      "correct": 1,
+      "explanation": "CSMA/CA je metoda přístupu k médiu používaná ve Wi-Fi (802.11). Na rozdíl od CSMA/CD (Ethernet) nedetekuje kolize, ale předchází jim: před vysíláním poslouchá kanál, používá RTS/CTS mechanismus a náhodné backoff intervaly."
+    },
+    {
+      "id": 8,
+      "question": "Jak se liší CSMA/CD od CSMA/CA?",
+      "answers": [
+        "Oba fungují stejně, jen v jiném frekvenčním pásmu",
+        "CSMA/CD (Ethernet) detekuje kolize po jejich vzniku a řeší je opakovaným vysíláním; CSMA/CA (Wi-Fi) kolizím předchází pomocí RTS/CTS a potvrzování, protože bezdrátové zařízení nemůže současně vysílat a detekovat kolize",
+        "CSMA/CD se používá pro bezdrátové sítě, CSMA/CA pro kabelové"
+      ],
+      "correct": 1,
+      "explanation": "CSMA/CD (Collision Detection) se používá v kabelových Ethernet sítích – zařízení naslouchá, vysílá a zároveň detekuje případnou kolizi. CSMA/CA (Collision Avoidance) je pro Wi-Fi, kde zařízení nemůže vysílat a současně detekovat signál, proto kolizím předchází."
+    }
+  ]
+}

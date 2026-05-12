@@ -1,0 +1,93 @@
+{
+  "topic": "PSQL(4): PL/SQL – rozšíření SQL",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co je to PL/SQL?",
+      "answers": [
+        "Pouze jiný název pro SQL",
+        "Procedurální rozšíření SQL od Oracle, které umožňuje psát bloky kódu s proměnnými, podmínkami, cykly a výjimkami – kombinuje SQL dotazy s programovacími konstrukcemi",
+        "Dotazovací jazyk pro NoSQL databáze"
+      ],
+      "correct": 1,
+      "explanation": "PL/SQL (Procedural Language/SQL) je Oracle rozšíření SQL přidávající procedurální prvky: proměnné, podmínky (IF/THEN/ELSE), cykly (LOOP, FOR, WHILE), kurzory, výjimky (EXCEPTION) a možnost tvorby uložených procedur, funkcí a triggerů. Blok kódu začíná DECLARE/BEGIN a končí END."
+    },
+    {
+      "id": 2,
+      "question": "Jaké jsou základní části PL/SQL bloku?",
+      "answers": [
+        "Pouze SELECT a FROM",
+        "DECLARE (deklarace proměnných – nepovinná), BEGIN (spustitelná část s příkazy), EXCEPTION (ošetření výjimek – nepovinná) a END (ukončení bloku)",
+        "START, MIDDLE a END"
+      ],
+      "correct": 1,
+      "explanation": "Struktura PL/SQL bloku: [DECLARE] – deklarace proměnných, kurzorů; BEGIN – hlavní spustitelná část s SQL a PL/SQL příkazy; [EXCEPTION when ... then ...] – ošetření chybových stavů; END; – ukončení. Lze vnořovat bloky do sebe."
+    },
+    {
+      "id": 3,
+      "question": "Co je to kurzor (cursor) v PL/SQL a jaké typy existují?",
+      "answers": [
+        "Grafický ukazatel myši",
+        "Kurzor je ukazatel na výsledek SQL dotazu, umožňující procházet řádky jeden po druhém; implicitní (automaticky pro jednoradkové dotazy) a explicitní (programátorem definované pro vícenásobné výsledky)",
+        "Typ proměnné pro ukládání čísel"
+      ],
+      "correct": 1,
+      "explanation": "Kurzory umožňují zpracovávat sadu řádků po jednom. Implicitní kurzory se vytvářejí automaticky pro SELECT INTO (jednořádkový výsledek). Explicitní kurzory (CURSOR nazev IS SELECT ...) definuje programátor a prochází pomocí OPEN, FETCH, CLOSE a %FOUND, %NOTFOUND atributů."
+    },
+    {
+      "id": 4,
+      "question": "Co je to uložená procedura (stored procedure)?",
+      "answers": [
+        "Dočasný SQL dotaz",
+        "Pojmenovaný PL/SQL blok uložený přímo v databázi, který lze opakovaně volat – může přijímat parametry (IN, OUT, IN OUT) a provádět komplexní operace bez nutnosti přenášet data na aplikační server",
+        "Jednorázový skript"
+      ],
+      "correct": 1,
+      "explanation": "Uložená procedura je zkompilovaný kód uložený v databázi. Výhody: znovupoužitelnost, bezpečnost (přístup přes procedury, ne přímo k tabulkám), výkon (spouští se na serveru, redukuje síťový provoz). Parametry: IN (vstupní), OUT (výstupní), IN OUT (obojí)."
+    },
+    {
+      "id": 5,
+      "question": "Jaký je rozdíl mezi funkcí a procedurou v PL/SQL?",
+      "answers": [
+        "Žádný rozdíl",
+        "Funkce vždy vrací hodnotu (pomocí RETURN) a lze ji volat přímo v SQL dotazu (tam, kde se očekává výraz); procedura nemusí vracet hodnotu a volá se samostatně (EXECUTE nebo CALL)",
+        "Procedura je vždy rychlejší"
+      ],
+      "correct": 1,
+      "explanation": "Funkce: vrací hodnotu (RETURN datový_typ), lze použít v SQL výrazech (SELECT funkce() FROM dual), musí vracet při každém volání. Procedura: nemusí vracet hodnotu, může mít OUT parametry pro návrat více hodnot, nelze použít přímo v SELECT, slouží pro operace (vlož, uprav, smaž)."
+    },
+    {
+      "id": 6,
+      "question": "Co je to trigger (spoušť) v PL/SQL?",
+      "answers": [
+        "Tlačítko pro spuštění dotazu",
+        "Automaticky spouštěný PL/SQL blok reagující na určitou událost v databázi – INSERT, UPDATE, DELETE na tabulce; může se spustit BEFORE/AFTER/INSTEAD OF a slouží pro validaci, auditování nebo automatické úpravy dat",
+        "Nástroj pro zálohování databáze"
+      ],
+      "correct": 1,
+      "explanation": "Trigger je kód, který se automaticky vykoná při definované události (DML trigger: INSERT/UPDATE/DELETE, DDL trigger: CREATE/ALTER/DROP). Může proběhnout BEFORE (před operací – validace) nebo AFTER (po operaci – logování, synchronizace). Přístup k původním/novým datům přes :OLD a :NEW."
+    },
+    {
+      "id": 7,
+      "question": "Jak funguje řízení toku programu v PL/SQL?",
+      "answers": [
+        "PL/SQL nepodporuje žádné řízení toku",
+        "Pomocí standardních konstrukcí: IF/THEN/ELSIF/ELSE (podmínky), LOOP/EXIT WHEN/END LOOP (základní cyklus), FOR i IN 1..10 LOOP (číslovaný cyklus), WHILE podmínka LOOP (podmíněný cyklus), CASE (výběr z více variant)",
+        "Pouze pomocí GOTO příkazů"
+      ],
+      "correct": 1,
+      "explanation": "PL/SQL nabízí plnohodnotné procedurální řízení toku: IF-THEN-ELSIF-ELSE pro větvení; FOR LOOP s rozsahem nebo nad kurzorem; WHILE LOOP s podmínkou; LOOP-EXIT WHEN pro nekonečný cyklus s podmínkou výstupu; CASE výraz a CASE statement. Podporuje i GOTO (nedoporučuje se)."
+    },
+    {
+      "id": 8,
+      "question": "Co je to PL/SQL balíček (package)?",
+      "answers": [
+        "Instalační soubor databáze",
+        "Seskupení souvisejících procedur, funkcí, proměnných a kurzorů do jednoho logického celku – skládá se ze specifikace (hlavičky, co je veřejné) a těla (implementace); umožňuje zapouzdření a lepší organizaci kódu",
+        "Typ triggeru"
+      ],
+      "correct": 1,
+      "explanation": "Package organizuje související PL/SQL objekty. Specifikace (CREATE PACKAGE) deklaruje veřejné procedury, funkce a proměnné. Tělo (CREATE PACKAGE BODY) obsahuje implementaci. Výhody: modularita, zapouzdření, lepší výkon (celý balíček se načte najednou), možnost přetěžování funkcí."
+    }
+  ]
+}

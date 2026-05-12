@@ -1,0 +1,89 @@
+{
+  "topic": "NSQL(4): NoSQL 1",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Co je to NoSQL databáze?",
+      "answers": [
+        "Databáze bez dotazovacího jazyka",
+        "Nerelační databáze optimalizované pro specifické datové modely – mohou být bez schématu, horizontálně škálovatelné, vhodné pro velká data a real-time aplikace; zahrnují typy: klíč-hodnota, sloupcové, dokumentové a grafové",
+        "Zastaralá verze SQL databází"
+      ],
+      "correct": 1,
+      "explanation": "NoSQL (Not Only SQL) databáze opouštějí relační model tabulek za účelem lepšího škálování, flexibility schématu a výkonu pro specifické scénáře. Často obětují ACID ve prospěch BASE (Basically Available, Soft state, Eventual consistency). Příklady: Redis, MongoDB, Cassandra, Neo4j."
+    },
+    {
+      "id": 2,
+      "question": "Jak funguje databáze typu klíč-hodnota?",
+      "answers": [
+        "Ukládá data v SQL tabulkách",
+        "Nejjednodušší NoSQL model – data se ukládají jako dvojice klíč-hodnota (podobně jako hash mapa/slovník); hodnotou může být jednoduchý řetězec, JSON, nebo binární data; extrémně rychlé pro operace podle klíče",
+        "Ukládá data do XML souborů"
+      ],
+      "correct": 1,
+      "explanation": "Key-value databáze (Redis, Memcached, Amazon DynamoDB) ukládají data jako páry klíč→hodnota. Klíč je unikátní identifikátor, hodnota může být cokoliv. Operace: GET (získání), SET (uložení), DEL (smazání). Ideální pro cache, sessions, real-time počítadla. Omezené dotazování – jen podle klíče."
+    },
+    {
+      "id": 3,
+      "question": "K čemu je vhodná Redis databáze?",
+      "answers": [
+        "K archivaci velkých souborů",
+        "Jako in-memory cache, pro správu sessions, pub/sub messaging, fronty zpráv, real-time počítadla a rate limiting – díky uložení dat v RAM je extrémně rychlá",
+        "K náhradě relačních databází ve všech scénářích"
+      ],
+      "correct": 1,
+      "explanation": "Redis je in-memory key-value databáze známá extrémní rychlostí (mikrosekundové odezvy). Používá se pro: caching databázových dotazů, ukládání uživatelských sessions, počítadla (INCR), pub/sub messaging, fronty (lists), rate limiting, leaderboardy (sorted sets). Podporuje i persistencí na disk."
+    },
+    {
+      "id": 4,
+      "question": "Co jsou sloupcové (column-family) databáze?",
+      "answers": [
+        "Databáze, které neukládají sloupce",
+        "Databáze ukládající data po sloupcích místo po řádcích – sloupce jsou seskupeny do rodin (column families); optimalizováno pro čtení/zápis velkého množství sloupců, vhodné pro analytické dotazy a časové řady",
+        "Totožné s relačními databázemi"
+      ],
+      "correct": 1,
+      "explanation": "Sloupcové databáze (Cassandra, HBase, ScyllaDB) ukládají data po sloupcích, ne po řádcích. Každý řádek může mít různé sloupce (flexibilní schéma). Výhoda: agregace přes mnoho řádků v jednom sloupci je rychlá. Použití: analytika, IoT senzory, časové řady. Cassandra používá CQL (podobné SQL)."
+    },
+    {
+      "id": 5,
+      "question": "V jakém scénáři nasadíte key-value databázi namísto relační?",
+      "answers": [
+        "Když potřebuji složité JOIN operace",
+        "Pro ukládání uživatelských sessions, cache, real-time počítadla, nákupní košíky – kde je potřeba extrémně rychlý přístup podle jednoduchého klíče a nejsou potřeba složité dotazy",
+        "Key-value databáze nemá praktické využití"
+      ],
+      "correct": 1,
+      "explanation": "Key-value databáze excelují, když: 1) data se dotazují jen podle primárního klíče, 2) je potřeba velmi nízká latence (mikrosekundy), 3) data jsou dočasná (cache, sessions), 4) struktura dat je jednoduchá. Nehodí se pro komplexní vztahy a dotazy typu JOIN."
+    },
+    {
+      "id": 6,
+      "question": "Jaký je princip horizontálního škálování u NoSQL databází?",
+      "answers": [
+        "Zvyšování výkonu jednoho serveru (více RAM, CPU)",
+        "Distribuce dat na více serverů (sharding) – každý server spravuje část dat; přidáním dalších serverů se zvyšuje kapacita i propustnost; opakem je vertikální škálování (výkonnější hardware) typické pro relační DB",
+        "NoSQL databáze nelze škálovat"
+      ],
+      "correct": 1,
+      "explanation": "Horizontální škálování (scale-out) znamená přidávání dalších uzlů do clusteru. Každý uzel spravuje část dat (shard). Data se distribuují podle partition key. Na rozdíl od vertikálního škálování (scale-up – výkonnější single server) je ekonomičtější a prakticky neomezené. NoSQL DB jsou pro to navrženy."
+    },
+    {
+      "id": 7,
+      "question": "Které NoSQL databáze patří do kategorie klíč-hodnota?",
+      "answers": ["MongoDB a CouchDB", "Redis, Memcached a Amazon DynamoDB", "Cassandra a HBase"],
+      "correct": 1,
+      "explanation": "Redis a Memcached jsou nejznámější in-memory key-value databáze. Amazon DynamoDB je spravovaná cloudová key-value/dokumentová DB. MongoDB je dokumentová, Cassandra a HBase jsou sloupcové (wide-column) databáze."
+    },
+    {
+      "id": 8,
+      "question": "Jaké jsou výhody a nevýhody databází typu klíč-hodnota?",
+      "answers": [
+        "Výhody: extrémně rychlé, jednoduché, škálovatelné; nevýhody: omezené dotazování (jen podle klíče), nevhodné pro složité vztahy, často omezená perzistence",
+        "Žádné výhody oproti SQL",
+        "Nevhodné pro jakékoliv praktické použití"
+      ],
+      "correct": 0,
+      "explanation": "Výhody key-value DB: extrémní rychlost (sub-milisekundové), jednoduchost (žádná pořeba návrhu schématu), snadná horizontální škálovatelnost, podpora TTL (automatické mazání starých dat). Nevýhody: dotazování pouze podle klíče (nelze SELECT WHERE sloupec = 'x'), nepodporují JOINy, agregace, transakce přes více klíčů."
+    }
+  ]
+}

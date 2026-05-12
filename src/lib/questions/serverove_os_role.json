@@ -1,0 +1,93 @@
+{
+  "topic": "Serverové OS, role",
+  "questions": [
+    {
+      "id": 1,
+      "question": "Proč organizace nasazují serverová řešení namísto desktopových OS?",
+      "answers": [
+        "Protože serverové OS jsou levnější",
+        "Serverové OS nabízejí vyšší spolehlivost, škálovatelnost, podporu většího množství RAM a CPU, pokročilé síťové služby a centrální správu uživatelů – jsou optimalizované pro běh služeb 24/7",
+        "Desktopové OS nemají grafické rozhraní"
+      ],
+      "correct": 1,
+      "explanation": "Serverové operační systémy (Windows Server, Linux server distribuce) jsou navrženy pro nepřetržitý provoz, podporují více procesorů a RAM, pokročilou virtualizaci, síťové služby (DHCP, DNS, AD) a centrální správu. Desktopové OS jsou optimalizovány pro interaktivní práci jednoho uživatele."
+    },
+    {
+      "id": 2,
+      "question": "Jakou funkci plní role Active Directory Domain Services (AD DS)?",
+      "answers": [
+        "Filtrování spamu",
+        "Centrální správa uživatelů, počítačů a zdrojů v doméně – autentizace, autorizace, Group Policy, LDAP adresář",
+        "Hostování webových stránek"
+      ],
+      "correct": 1,
+      "explanation": "AD DS je adresářová služba od Microsoftu. Umožňuje centrálně spravovat uživatele, skupiny, počítače a další objekty v doméně. Zajišťuje autentizaci (Kerberos), autorizaci, Group Policy pro správu nastavení, a poskytuje LDAP rozhraní pro dotazování na adresářové informace."
+    },
+    {
+      "id": 3,
+      "question": "K čemu slouží DNS server?",
+      "answers": [
+        "Pouze k přidělování IP adres",
+        "Překlad doménových jmen (např. www.seznam.cz) na IP adresy – umožňuje uživatelům používat čitelná jména místo číselných adres",
+        "Blokování škodlivých webů"
+      ],
+      "correct": 1,
+      "explanation": "DNS (Domain Name System) překládá doménová jména na IP adresy. Funguje hierarchicky – od kořenových serverů přes TLD servery (.cz, .com) až po autoritativní servery konkrétních domén. Bez DNS by uživatelé museli znát IP adresy všech serverů."
+    },
+    {
+      "id": 4,
+      "question": "Proč se nasazuje Domain Controller (DC)?",
+      "answers": [
+        "Pouze pro zálohování dat",
+        "DC poskytuje centrální autentizaci, autorizaci a správu v doménovém prostředí – umožňuje jednotné přihlašování (SSO), Group Policy, replikaci dat mezi DC a centrální správu bezpečnostních politik",
+        "Domain Controller slouží jen jako souborový server"
+      ],
+      "correct": 1,
+      "explanation": "Domain Controller je server s rolí AD DS, který je srdcem doménového prostředí. Umožňuje jednotné přihlašování (SSO) ke všem zdrojům v doméně, centrální správu bezpečnostních politik pomocí Group Policy, replikaci mezi více DC pro odolnost, a správu účtů na jednom místě."
+    },
+    {
+      "id": 5,
+      "question": "Jak funguje služba DHCPv4?",
+      "answers": [
+        "Uživatel musí ručně nastavit IP na každém zařízení",
+        "DHCP server automaticky přiděluje IP adresy, masky, brány a DNS servery klientům pomocí DORA procesu (Discover, Offer, Request, Acknowledge) na dobu určitou (lease time)",
+        "DHCP automaticky instaluje operační systém"
+      ],
+      "correct": 1,
+      "explanation": "DHCP server udržuje pool IP adres (scope) a přiděluje je klientům. Proces: 1) Discover – klient broadcastem hledá server, 2) Offer – server nabízí IP, 3) Request – klient žádá o nabídnutou IP, 4) ACK – server potvrzuje. Adresa je přidělena na dobu lease (např. 8 dní), poté se obnovuje."
+    },
+    {
+      "id": 6,
+      "question": "Jaká je struktura DNS domén?",
+      "answers": [
+        "Plochá – všechny domény jsou na stejné úrovni",
+        "Hierarchická stromová struktura: kořenová doména (.) → TLD (.cz, .com, .org) → domény druhé úrovně (seznam.cz) → subdomény (mail.seznam.cz); každá úroveň může delegovat správu níže",
+        "Cyklická struktura"
+      ],
+      "correct": 1,
+      "explanation": "DNS používá hierarchický strom: na vrcholu je kořenová doména (.), pod ní TLD (Top Level Domains – např. .cz, .com), pak domény druhé úrovně (registrované názvy jako google.com) a dále subdomény (mail.google.com). Každá úroveň je spravována vlastními DNS servery."
+    },
+    {
+      "id": 7,
+      "question": "Jaký je rozdíl mezi správou serverového a desktopového OS?",
+      "answers": [
+        "Žádný, správa je identická",
+        "Serverové OS jsou spravovány primárně přes CLI/PowerShell, s podporou rolí a funkcí, služeb běžících na pozadí, bez GUI (Server Core); desktopové OS se spravují primárně přes GUI a slouží pro interaktivní práci uživatele",
+        "Desktopový OS má více funkcí než serverový"
+      ],
+      "correct": 1,
+      "explanation": "Serverové OS (např. Windows Server Core) často běží bez GUI – správa probíhá přes PowerShell, vzdálenou správu (RSAT), MMC konzole. Důraz je na stabilitu služeb, bezpečnost a minimální režii. Desktopové OS (Windows 10/11) jsou navrženy pro interaktivní práci s GUI, multimédia a aplikace."
+    },
+    {
+      "id": 8,
+      "question": "Které role může plnit síťový server?",
+      "answers": [
+        "Pouze sdílení souborů",
+        "AD DS (správa domény), DNS Server, DHCP Server, File and Storage Services, Hyper-V (virtualizace), WSUS (aktualizace), AD CS (certifikáty), Web Server (IIS) a další",
+        "Pouze tiskový server"
+      ],
+      "correct": 1,
+      "explanation": "Moderní serverové OS (Windows Server, Linux) dokážou plnit mnoho rolí současně: doménový řadič (AD DS), DNS, DHCP, souborový server, virtualizaci (Hyper-V, KVM), webový server (IIS, Apache/Nginx), aktualizační server (WSUS), certifikační autoritu (AD CS), databázový server a další."
+    }
+  ]
+}
